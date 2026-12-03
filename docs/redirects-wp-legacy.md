@@ -8,7 +8,7 @@ Sources:
 - Rank Math `post-sitemap.xml` snapshot `20260518142742` (30 posts) and `category-sitemap.xml`.
 - Google Search Console pages with impressions from 19 Jul 2026 through 16 Oct 2026 (640 URLs). 27 of those still returned 404. Every one of those 27 is in the table below.
 
-Redirects in this map: **114** (40 exact `/blogs/<slug>/` matches, 74 hand maps).
+Redirects in this map: **115** (40 exact `/blogs/<slug>/` matches, 75 hand maps).
 
 Six leftover WordPress 404s were added on 12 Nov 2026 after live checks. Each destination returned 200 with `index, follow` and a self canonical. `/terms-conditions/` goes to `/` because `/privacy-policy/` is `noindex, nofollow` and `/terms/`, `/terms-of-service/`, `/terms-of-use/`, `/terms-and-conditions/`, and `/legal/` all 404.
 
@@ -77,6 +77,7 @@ Rules: one hop to a URL that already returns 200. No catch-all. No source is its
 | `/ed-red-flags-and-medical-causes/` | `/blogs/ed-red-flags-and-medical-causes/` | Exact blog slug |
 | `/emsella-the-pelvic-floor-fix-that-could-save-your-sex-life/` | `/blogs/emsella-the-pelvic-floor-fix-that-could-save-your-sex-life/` | Exact blog slug |
 | `/from-feeling-inflamed-to-feeling-stuck-why-chronic-inflammation-is-sabotaging-your-weight-energy-and-skin/` | `/blogs/from-feeling-inflamed-to-feeling-stuck-why-chronic-inflammation-is-sabotaging-your-weight-energy-and-skin/` | Exact blog slug |
+| `/gainswave/` | `/gainswave-tm/` | Bare GAINSWave URL; live page is GAINSWave TM |
 | `/hormone-imbalance-before-starting-weight-loss/` | `/blogs/signs-of-hormone-imbalance-to-address-before-weight-loss/` | Audit: renamed hormone-imbalance post |
 | `/hormone-therapy-in-your-40s-and-50s/` | `/blogs/hormone-therapy-in-your-40s-and-50s/` | Exact blog slug |
 | `/hormone-therapy/growth-hormone-optimization/` | `/growth-hormone-optimization/` | Nested hormone child |
