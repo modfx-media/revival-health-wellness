@@ -282,6 +282,11 @@ export const wpLegacyRedirects: LegacyRedirect[] = [
     permanent: true,
   },
   {
+    source: '/gainswave',
+    destination: '/gainswave-tm/',
+    permanent: true,
+  },
+  {
     source: '/hormone-imbalance-before-starting-weight-loss',
     destination: '/blogs/signs-of-hormone-imbalance-to-address-before-weight-loss/',
     permanent: true,
@@ -638,6 +643,7 @@ export const wpLegacyRedirectNotes: { source: string; destination: string; reaso
   { source: '/ed-red-flags-and-medical-causes/', destination: '/blogs/ed-red-flags-and-medical-causes/', reason: 'Exact blog slug' },
   { source: '/emsella-the-pelvic-floor-fix-that-could-save-your-sex-life/', destination: '/blogs/emsella-the-pelvic-floor-fix-that-could-save-your-sex-life/', reason: 'Exact blog slug' },
   { source: '/from-feeling-inflamed-to-feeling-stuck-why-chronic-inflammation-is-sabotaging-your-weight-energy-and-skin/', destination: '/blogs/from-feeling-inflamed-to-feeling-stuck-why-chronic-inflammation-is-sabotaging-your-weight-energy-and-skin/', reason: 'Exact blog slug' },
+  { source: '/gainswave/', destination: '/gainswave-tm/', reason: 'Bare GAINSWave URL; live page is GAINSWave TM' },
   { source: '/hormone-imbalance-before-starting-weight-loss/', destination: '/blogs/signs-of-hormone-imbalance-to-address-before-weight-loss/', reason: 'Audit: renamed hormone-imbalance post' },
   { source: '/hormone-therapy-in-your-40s-and-50s/', destination: '/blogs/hormone-therapy-in-your-40s-and-50s/', reason: 'Exact blog slug' },
   { source: '/hormone-therapy/growth-hormone-optimization/', destination: '/growth-hormone-optimization/', reason: 'Nested hormone child' },
