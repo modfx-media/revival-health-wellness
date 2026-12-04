@@ -749,11 +749,6 @@ const PROVIDERS = [
     role: "Medical Team",
     img: "/images/about/team/carola-villasenor.png",
   },
-  {
-    name: "Daesja Johnson",
-    role: "Medical Team",
-    img: "/images/about/team/daesja-johnson.png",
-  },
 ];
 
 function ProvidersSection() {
@@ -794,20 +789,27 @@ function ProvidersSection() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-80px" }}
-          className="mt-14 grid grid-cols-2 gap-6 sm:grid-cols-4 lg:gap-8"
+          className="mt-14 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:gap-8"
         >
-          {PROVIDERS.map((p) => (
+          {PROVIDERS.map((p, i) => {
+            const loneOnLastRow =
+              PROVIDERS.length % 2 === 1 && i === PROVIDERS.length - 1;
+            return (
             <motion.figure
               key={p.name}
               variants={fadeUp}
-              className="group text-center"
+              className={`group text-center${
+                loneOnLastRow
+                  ? " max-sm:col-span-2 max-sm:w-[calc((100%-1.5rem)/2)] max-sm:justify-self-center"
+                  : ""
+              }`}
             >
               <div className="relative mx-auto aspect-[3/4] w-full overflow-hidden rounded-3xl bg-revival-cream shadow-lg">
                 <Image
                   src={p.img}
                   alt={`${p.name}, ${p.role}`}
                   fill
-                  sizes="(min-width: 640px) 22vw, 45vw"
+                  sizes="(min-width: 640px) 30vw, 45vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-revival-dark/50 via-transparent to-transparent" />
@@ -821,7 +823,8 @@ function ProvidersSection() {
                 </p>
               </figcaption>
             </motion.figure>
-          ))}
+            );
+          })}
         </motion.div>
       </div>
     </section>

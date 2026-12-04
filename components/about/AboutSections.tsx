@@ -106,13 +106,6 @@ export const TEAM: TeamMember[] = [
     bio: "Sanaz Salmani serves as the clinic director at Revival Health and Wellness, bringing over two decades of luxury customer service experience to her leadership role. Passionate about building relationships, she ensures every patient is treated like family and receives personalized care and support to achieve their wellness goals. As a mom of two, Sanaz deeply loves her children and inspires others by proving that moms can do it all-take care of themselves while caring for others. With a strong passion for training and fitness, she is a certified personal trainer and professional bodybuilder, proudly earning her pro card in the natural bodybuilding community. Sanaz’s dedication to health, empowerment, and personal growth inspires both her patients and her team, driving the transformative experience at Revival Health and Wellness.",
   },
   {
-    name: "Daesja Johnson",
-    role: "Medical Assistant",
-    initials: "DJ",
-    image: "/images/about/team/daesja-johnson.png",
-    bio: "Daesja Johnson serves as a Medical Assistant at Revival Health and Wellness. Daesja is a passionate fitness enthusiast with a diverse background in health and wellness. With a solid foundation in personal training and nutrition, she is dedicated to helping individuals achieve their fitness and dietary goals. Currently pursuing further education in culinary arts, Daesja is blending her love for cooking with her commitment to promoting healthier lifestyles. Her holistic approach combines fitness expertise, nutritional guidance, and practical meal-planning strategies to empower clients to make better decisions and adopt sustainable habits. By offering tailored solutions and delicious, health-conscious meal options, Daesja helps individuals enhance their overall well-being and achieve long-term wellness goals. Daesja’s dedication to inspiring healthier, more balanced lives makes her an invaluable resource for anyone striving to feel and live their best.",
-  },
-  {
     name: "Carola Villasenor",
     role: "Lead Medical Assistant",
     initials: "CV",
@@ -357,14 +350,22 @@ export function MeetTeamSection() {
         </div>
 
         <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
-          {TEAM.map((m, i) => (
+          {TEAM.map((m, i) => {
+            // Two-up grid starts at md. An odd last card spans the row and
+            // matches one column's width so it sits centered under the pair.
+            const loneOnLastRow = TEAM.length % 2 === 1 && i === TEAM.length - 1;
+            return (
             <motion.article
               key={m.name}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.8, delay: i * 0.08, ease: EASE }}
-              className="group relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.03] p-7 backdrop-blur-sm transition-all duration-500 hover:border-revival-gold/40 hover:bg-white/[0.05]"
+              className={`group relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.03] p-7 backdrop-blur-sm transition-all duration-500 hover:border-revival-gold/40 hover:bg-white/[0.05]${
+                loneOnLastRow
+                  ? " md:col-span-2 md:w-[calc((100%-1.5rem)/2)] md:justify-self-center"
+                  : ""
+              }`}
             >
               <div
                 aria-hidden
@@ -392,7 +393,8 @@ export function MeetTeamSection() {
                 </div>
               </div>
             </motion.article>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
