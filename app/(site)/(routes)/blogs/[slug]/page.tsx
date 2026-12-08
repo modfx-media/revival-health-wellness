@@ -4,7 +4,7 @@ import { blogDocumentTitle, cmsPageMetadata } from "@/lib/cms/generateMeta";
 import { queryPublishedMeta } from "@/lib/cms/queries";
 import { mergeBlogPosts } from "@/lib/cms/blog-posts";
 import { blogCalendarDay, isFutureBlogDate } from "@/lib/cms/dates";
-import { loadPublishedBlog, relatedJournalPosts } from "@/lib/cms/posts";
+import { relatedJournalPosts, resolvePublishedBlog } from "@/lib/cms/posts";
 import { withCMS } from "@/lib/cms/safe";
 import { notFound } from "next/navigation";
 import { composeTitle, SITE } from "@/lib/metadata";
@@ -58,7 +58,7 @@ async function drafting(): Promise<boolean> {
 
 /** CMS fields win on the same slug. A missing CMS cover keeps the designed image. */
 async function publishedOrDesigned(slug: string): Promise<BlogPost | undefined> {
-  const published = await withCMS(() => loadPublishedBlog(slug), null);
+  const published = await resolvePublishedBlog(slug);
   const designed = getPostBySlug(slug);
   if (published?.post && designed) {
     return mergeBlogPosts([designed], [published.post])[0];
@@ -141,7 +141,7 @@ export default async function BlogPostPage({
   const post = await visiblePost(slug);
   if (!post) notFound();
 
-  const published = await withCMS(() => loadPublishedBlog(slug), null);
+  const published = await resolvePublishedBlog(slug);
   if (published) {
     return <DesignedCmsArticle doc={published.doc} />;
   }

@@ -83,6 +83,7 @@ export const PRIMARY_NAV: NavItem[] = [
       { label: "Dysport", href: "/dysport/" },
       { label: "Xeomin", href: "/xeomin/" },
       { label: "Derma Filler", href: "/derma-filler/" },
+      { label: "Restylane", href: "/restylane/" },
       { label: "Kybella", href: "/kybella/" },
       { label: "Sculptra", href: "/sculptra/" },
       {
@@ -90,7 +91,8 @@ export const PRIMARY_NAV: NavItem[] = [
         href: "/skin/",
         children: [
           { label: "Skin Overview", href: "/skin/" },
-          { label: "ONDA Pro Cellulite Removal", href: "/onda-pro/" },
+          { label: "ONDA Pro Body Contouring and Fat Reduction", href: "/onda-pro/" },
+          { label: "K-Luxe", href: "/k-luxe/" },
           {
             label: "Everesse RF Skin Tightening",
             href: "/everesse-rf-skin-tightening-and-rejuvenation/",

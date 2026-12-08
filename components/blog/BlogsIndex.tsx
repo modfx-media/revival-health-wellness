@@ -26,10 +26,7 @@ export default function BlogsIndex({ posts }: { posts: BlogPost[] }) {
   const [category, setCategory] = useState<string>(ALL_TAB);
   const [query, setQuery] = useState("");
 
-  const featured = useMemo(
-    () => posts.find((p) => p.featured) ?? posts[0],
-    [posts],
-  );
+  const featured = posts[0];
 
   const filtered = useMemo(() => {
     if (!featured) return [];

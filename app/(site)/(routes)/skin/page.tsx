@@ -39,6 +39,20 @@ const SKIN_SERVICES = [
       "Revive your beauty with Derma Fillers at Revival Health & Wellness. Our expert team ensures safe, effective, and rejuvenating treatments tailored just for you. Book your appointment today and embrace a vibrant, youthful glow!",
   },
   {
+    label: "Restylane",
+    href: "/restylane/",
+    image: "/images/derma-filler/dermal-fillers.jpeg",
+    blurb:
+      "Restylane is a hyaluronic acid filler for lips and smile lines. Appointments are typically under an hour, and added volume can be seen almost immediately. Your injector matches the gel to the look you want.",
+  },
+  {
+    label: "K-Luxe",
+    href: "/k-luxe/",
+    image: "/images/xerf/xerf-card.jpg",
+    blurb:
+      "K-Luxe pairs Cynosure Lutronic XERF skin tightening with the Ultra Laser MD for tone, texture, and sun damage. One treatment plan, built around the name patients already know.",
+  },
+  {
     label: "Kybella",
     href: "/kybella/",
     image: "/images/skin/kybella1-e1756330196741.jpg",
@@ -111,7 +125,7 @@ export default function SkinPage() {
           <div className="mb-6 flex items-center justify-center gap-3">
             <span className="h-px w-8 bg-gradient-to-r from-transparent via-revival-gold to-revival-gold/60 sm:w-12" />
             <span className="text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-revival-gold sm:text-xs">
-              Our Top Injectable Skin Services
+              Our Top Skin Services
             </span>
             <span className="h-px w-8 bg-gradient-to-l from-transparent via-revival-gold to-revival-gold/60 sm:w-12" />
           </div>

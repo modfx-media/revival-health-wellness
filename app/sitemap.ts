@@ -10,6 +10,7 @@ import {
   SUB_SERVICES,
   UTILITY_PAGES,
 } from "@/lib/cms/site-paths";
+import { listLivePublishedDocs } from "@/lib/cms/live-posts";
 import { listPublishedForSitemap } from "@/lib/cms/queries";
 import { withCMS } from "@/lib/cms/safe";
 import { blogCalendarDay, isFutureBlogDate } from "@/lib/cms/dates";
@@ -30,7 +31,9 @@ function url(path: string): string {
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
-  const published = await withCMS(() => listPublishedForSitemap(), []);
+  const published =
+    (await withCMS(() => listPublishedForSitemap(), null)) ??
+    (await listLivePublishedDocs());
   const hidden = new Set(
     published
       .filter((doc) => doc.meta?.noIndex || doc.meta?.excludeFromSitemap)

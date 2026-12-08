@@ -3,8 +3,8 @@
  * PROGRAMMATIC LOCAL-SEO DATA - Nested /areas-we-serve/[city]/[service]/ routes
  * ============================================================================
  *
- * 30 Las Vegas-valley cities × 37 services = 1,110 leaf pages, plus 30 city
- * hubs and 1 index = 1,141 pSEO URLs. Every entry has real geographic data
+ * 30 Las Vegas-valley cities × 39 services = 1,170 leaf pages, plus 30 city
+ * hubs and 1 index = 1,201 pSEO URLs. Every entry has real geographic data
  * and service copy; the templates interpolate city name / drive time /
  * landmarks so each rendered page reads as genuinely written for that city.
  *
@@ -849,6 +849,32 @@ export const SERVICES: Service[] = [
     live: SHARED_LIVE,
   },
   {
+    slug: "restylane",
+    name: "Restylane",
+    category: "Aesthetics",
+    shortDescription: "Restylane hyaluronic acid filler for lips and smile lines, with results that can be seen almost immediately.",
+    longDescription: [
+      "Restylane is the original hyaluronic acid gel filler, formulated to act like the hyaluronic acid your skin already makes. It adds support in the lips and softens smile lines. At Revival Health and Wellness, Restylane is a clickable option on the skin overview, planned during a consultation so the gel matches the area and the look you want.",
+      "Most Restylane visits take less than an hour. Added volume can show almost immediately, with swelling settling over the first several days. For lips, the plan can add fullness, define shape, or soften lip lines. Your injector will tell you which Restylane gel fits, including options made for lip movement when that is the goal.",
+    ],
+    benefits: ["Lips and smile lines with a hyaluronic acid gel", "Volume that can be seen almost immediately", "Visits typically under an hour", "Lip fullness, shape, and lip-line smoothing", "Natural movement when a flexible lip gel is chosen", "Part of a consultation, not a one-size plan"],
+    processSteps: [
+      { title: "Consultation", text: "We look at lip shape, smile lines, and the result you want before choosing a Restylane gel." },
+      { title: "Treatment", text: "Injection usually takes less than an hour. Numbing is used so the visit stays comfortable." },
+      { title: "Same-day volume", text: "Added volume shows quickly. Swelling and possible bruising settle over the first several days." },
+      { title: "Follow-up", text: "We review the result and talk through maintenance once the filler has settled." },
+    ],
+    faqs: [
+      { question: "What is Restylane?", answer: "Restylane is a hyaluronic acid dermal filler used to support the lips and smile lines. Hyaluronic acid is a sugar already found in skin." },
+      { question: "When will I see results?", answer: "Most people see added volume almost immediately. Swelling can make the area look fuller for a few days before it settles." },
+      { question: "Can Restylane be used in the lips?", answer: "Yes. Lip treatment can add fullness, define the border, or soften lines around the mouth. The specific gel depends on how much movement and structure you want." },
+      { question: "How long does a visit take?", answer: "Most Restylane appointments last less than an hour." },
+    ],
+    pillarHref: "/restylane/",
+    heroImage: "/images/derma-filler/dermal-fillers.jpeg",
+    live: SHARED_LIVE,
+  },
+  {
     slug: "sculptra",
     name: "Sculptra",
     category: "Aesthetics",
@@ -1234,6 +1260,32 @@ export const SERVICES: Service[] = [
       { question: "When will I see results?", answer: "Some tightening immediately; real transformation builds over 8-12 weeks as collagen and elastin remodel." },
     ],
     pillarHref: "/xerf/",
+    heroImage: "/images/xerf/Xerf-Device-Front-No-arm-plus-logo-on-screen-1.png",
+    live: SHARED_LIVE,
+  },
+  {
+    slug: "k-luxe",
+    name: "K-Luxe",
+    category: "Skin",
+    shortDescription: "K-Luxe pairs Cynosure Lutronic XERF tightening with the Ultra Laser MD for tone, texture, and sun-damaged skin.",
+    longDescription: [
+      "K-Luxe is the Cynosure Lutronic treatment name patients recognize. It is one plan, not two separate devices with their own pages. XERF works in the deeper skin for firmness. The Ultra Laser MD, Cynosure Lutronic’s 1927 nm non-ablative fractional thulium laser, works on the surface for tone, texture, and benign pigment such as sunspots and freckles.",
+      "At Revival Health and Wellness, your provider decides whether you need the full K-Luxe pairing or one part of it. Ultra sessions are often 10 to 20 minutes. Mild redness is common afterward, and complete surface healing is typically about 5 to 7 days. XERF details live on our XERF page so this page stays centered on K-Luxe and the Ultra laser.",
+    ],
+    benefits: ["One K-Luxe plan featuring the Ultra Laser MD", "XERF for deeper firmness, Ultra for surface tone and texture", "1927 nm non-ablative fractional thulium laser", "Sunspots, freckles, and uneven tone", "Ultra sessions often 10-20 minutes", "Cynosure Lutronic devices, used within their clearances"],
+    processSteps: [
+      { title: "Consultation", text: "We look at laxity, tone, and pigment and decide whether K-Luxe means both devices or one." },
+      { title: "XERF", text: "Radiofrequency warming for structural firmness. See the XERF page for how that device is used here." },
+      { title: "Ultra Laser MD", text: "A 10-20 minute fractional treatment for tone, texture, and benign pigment." },
+      { title: "Recovery", text: "Mild redness is common. Surface dryness usually fades over about 5 to 7 days." },
+    ],
+    faqs: [
+      { question: "What is K-Luxe?", answer: "K-Luxe is Cynosure Lutronic’s name for pairing XERF skin tightening with the Ultra Laser MD. It is one treatment plan, not a third machine." },
+      { question: "What is the Ultra Laser MD?", answer: "It is Cynosure Lutronic’s 1927 nm non-ablative fractional thulium laser, also called LaseMD Ultra. It is indicated for soft-tissue coagulation, actinic keratosis, and benign pigmented lesions such as age spots, sunspots, and freckles." },
+      { question: "Do XERF and Ultra each have a page?", answer: "XERF already has its own page because the clinic offers it on its own. Ultra is featured on this K-Luxe page and does not have a separate page." },
+      { question: "What is recovery like?", answer: "Ultra sessions often take 10 to 20 minutes. Mild redness is common and daily activity can usually resume, with surface healing typically over 5 to 7 days. Your provider sets expectations for your settings." },
+    ],
+    pillarHref: "/k-luxe/",
     heroImage: "/images/xerf/Xerf-Device-Front-No-arm-plus-logo-on-screen-1.png",
     live: SHARED_LIVE,
   },

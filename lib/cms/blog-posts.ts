@@ -129,6 +129,13 @@ function scheduledPublishDate(value: string | null | undefined): string {
   return blogCalendarDay(trimmed) ? trimmed : "";
 }
 
+/** Payload left these published posts without a cover. Use the matching site photo. */
+const COVER_FALLBACKS: Record<string, string> = {
+  "xerf-skin-tightening-treatments": "/images/xerf/xerf-card.jpg",
+  "prp-hair-restoration-vs-las-vegas-hair-transplants":
+    "/images/blog/when-to-consider-prp-hair-restoration-in-las-vegas.webp",
+};
+
 function readMinutesFor(doc: CmsBlogSource, plain: string): number {
   if (typeof doc.readMinutes === "number" && doc.readMinutes > 0) return doc.readMinutes;
   const words = plain.split(/\s+/).filter(Boolean).length;
@@ -147,7 +154,10 @@ export function cmsDocToBlogPost(doc: CmsBlogSource): BlogPost | null {
   const tags = (doc.tags ?? [])
     .map((entry) => entry?.tag)
     .filter((tag): tag is string => Boolean(tag));
-  const cover = publicImageSrc(mediaPublicURL(doc.cover) || safeCoverPath(doc.coverPath));
+  const cover =
+    publicImageSrc(mediaPublicURL(doc.cover) || safeCoverPath(doc.coverPath)) ||
+    COVER_FALLBACKS[slug] ||
+    "";
 
   return {
     slug,
@@ -211,6 +221,25 @@ export function mergeBlogPosts(designed: BlogPost[], cmsPosts: BlogPost[]): Blog
   return [...bySlug.values()].sort((a, b) => time(b) - time(a));
 }
 
+function titleKey(title: string): string {
+  return title.trim().toLowerCase().replace(/\s+/g, " ");
+}
+
+/** A CMS copy with the same headline keeps the photo from the designed post. */
+function withCovers(posts: BlogPost[]): BlogPost[] {
+  const coverByTitle = new Map<string, string>();
+  for (const post of posts) {
+    if (!post.cover) continue;
+    const key = titleKey(post.title);
+    if (!coverByTitle.has(key)) coverByTitle.set(key, post.cover);
+  }
+  return posts.map((post) => {
+    const cover = post.cover || coverByTitle.get(titleKey(post.title)) || COVER_FALLBACKS[post.slug] || "";
+    if (!cover || cover === post.cover) return post;
+    return { ...post, cover, ogImage: post.ogImage || cover };
+  });
+}
+
 /** One card per slug, and nothing scheduled after today in Las Vegas. */
 export function publicBlogPosts(posts: BlogPost[], now = new Date()): BlogPost[] {
   const seen = new Set<string>();
@@ -221,5 +250,5 @@ export function publicBlogPosts(posts: BlogPost[], now = new Date()): BlogPost[]
     seen.add(post.slug);
     visible.push(post);
   }
-  return visible;
+  return withCovers(visible);
 }

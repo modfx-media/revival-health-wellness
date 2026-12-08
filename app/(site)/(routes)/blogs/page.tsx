@@ -1,8 +1,7 @@
 import { cmsPageMetadata } from "@/lib/cms/generateMeta";
 import { mergeBlogPosts, publicBlogPosts } from "@/lib/cms/blog-posts";
 import { blogCalendarDay } from "@/lib/cms/dates";
-import { listPublishedBlogPosts } from "@/lib/cms/posts";
-import { withCMS } from "@/lib/cms/safe";
+import { publishedBlogPosts } from "@/lib/cms/posts";
 import { buildMetadata } from "@/lib/metadata";
 import { breadcrumbSchema, jsonLd } from "@/lib/schema";
 import PageHero from "@/components/ui/PageHero";
@@ -35,10 +34,7 @@ export default async function BlogsPage() {
       new Date(a.publishDate ?? a.date).getTime(),
   );
   const sorted = publicBlogPosts(
-    await withCMS(async () => {
-      const published = await listPublishedBlogPosts();
-      return mergeBlogPosts(designed, published);
-    }, designed),
+    mergeBlogPosts(designed, await publishedBlogPosts()),
   );
 
   const blogCollectionSchema = {

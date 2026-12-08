@@ -3,6 +3,7 @@ import { cache } from "react";
 import { BLOG_POSTS, type BlogPost } from "@/lib/content/blog";
 
 import { cmsDocToBlogPost, mergeBlogPosts, publicBlogPosts, type CmsBlogSource } from "./blog-posts";
+import { listLivePublishedBlogPosts, loadLivePublishedBlog } from "./live-posts";
 import { getCms, queryRoutedContentByPath, type CmsDoc } from "./queries";
 import { withCMS } from "./safe";
 
@@ -34,8 +35,22 @@ export const listPublishedBlogPosts = cache(async (): Promise<BlogPost[]> => {
     .filter((post): post is BlogPost => Boolean(post));
 });
 
+/** Database posts when Payload is configured, otherwise the live published API. */
+export async function publishedBlogPosts(): Promise<BlogPost[]> {
+  const fromDatabase = await withCMS(() => listPublishedBlogPosts(), null);
+  if (fromDatabase) return fromDatabase;
+  return listLivePublishedBlogPosts();
+}
+
+export async function resolvePublishedBlog(slug: string) {
+  const fromDatabase = await withCMS(() => loadPublishedBlog(slug), null);
+  if (fromDatabase) return fromDatabase;
+  if (process.env.DATABASE_URL && process.env.PAYLOAD_SECRET) return null;
+  return loadLivePublishedBlog(slug);
+}
+
 export async function relatedJournalPosts(post: BlogPost, limit = 3): Promise<BlogPost[]> {
-  const cmsPosts = await withCMS(() => listPublishedBlogPosts(), []);
+  const cmsPosts = await publishedBlogPosts();
   const pool = publicBlogPosts(mergeBlogPosts(BLOG_POSTS, cmsPosts)).filter(
     (item) => item.slug !== post.slug,
   );

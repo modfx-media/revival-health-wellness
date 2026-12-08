@@ -352,6 +352,12 @@ export default function XerfPage() {
       <RelatedServices
         items={[
           {
+            label: "K-Luxe",
+            href: "/k-luxe/",
+            blurb:
+              "The treatment patients ask for by name. K-Luxe pairs XERF tightening with the Ultra Laser MD for tone and texture.",
+          },
+          {
             label: "Everesse RF Skin Tightening",
             href: "/everesse-rf-skin-tightening-and-rejuvenation/",
             blurb:
