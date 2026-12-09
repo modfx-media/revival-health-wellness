@@ -242,3 +242,5 @@ export default function GrowthHormoneOptimizationPage() {
     </>
   );
 }
+
+export const revalidate = 300;

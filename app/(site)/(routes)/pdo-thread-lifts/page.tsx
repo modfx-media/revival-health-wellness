@@ -251,3 +251,5 @@ export default function PdoThreadLiftsPage() {
     </>
   );
 }
+
+export const revalidate = 300;

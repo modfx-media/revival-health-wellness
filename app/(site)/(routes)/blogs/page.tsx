@@ -25,7 +25,7 @@ export async function generateMetadata() {
   return cmsPageMetadata(fallback);
 }
 
-export const revalidate = 60;
+export const revalidate = 300;
 
 export default async function BlogsPage() {
   const designed = [...BLOG_POSTS].sort(

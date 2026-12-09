@@ -202,3 +202,5 @@ export default function SkinPage() {
     </>
   );
 }
+
+export const revalidate = 300;

@@ -240,3 +240,5 @@ export default function ScarCamouflagePage() {
     </>
   );
 }
+
+export const revalidate = 300;

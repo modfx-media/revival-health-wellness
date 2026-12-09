@@ -215,3 +215,5 @@ export default function WomensHormoneTherapyPage() {
     </>
   );
 }
+
+export const revalidate = 300;

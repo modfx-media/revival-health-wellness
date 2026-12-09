@@ -222,3 +222,5 @@ export default function KybellaPage() {
     </>
   );
 }
+
+export const revalidate = 300;

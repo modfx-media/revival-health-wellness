@@ -224,3 +224,5 @@ export default function MensHormoneTherapyPage() {
     </>
   );
 }
+
+export const revalidate = 300;

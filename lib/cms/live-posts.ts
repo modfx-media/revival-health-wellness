@@ -27,11 +27,13 @@ export const listLivePublishedDocs = cache(async (): Promise<CmsDoc[]> => {
       url.searchParams.set("sort", "-publishDate");
       url.searchParams.set("depth", "1");
 
-      const response = await fetch(url, { next: { revalidate: 60 } });
+      const response = await fetch(url, { next: { revalidate: 300 } });
       if (!response.ok) break;
 
       const data = (await response.json()) as PostsPage;
-      docs.push(...(data.docs ?? []));
+      docs.push(
+        ...(data.docs ?? []).filter((doc) => doc._status !== "draft"),
+      );
       if (!data.hasNextPage) break;
     }
   } catch (error) {

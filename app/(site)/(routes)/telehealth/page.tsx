@@ -80,3 +80,5 @@ export default function TelehealthPage() {
     </>
   );
 }
+
+export const revalidate = 300;

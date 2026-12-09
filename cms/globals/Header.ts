@@ -1,6 +1,7 @@
 import type { GlobalConfig } from "payload";
 
-import { anyone, authenticated } from "../access";
+import { authenticated, authenticatedOrPublished } from "../access";
+import { revalidateGlobalAfterChange } from "../hooks";
 
 /**
  * Editorial nav data only. The designed header stays on the public site.
@@ -9,7 +10,7 @@ import { anyone, authenticated } from "../access";
 export const Header: GlobalConfig = {
   slug: "header",
   access: {
-    read: anyone,
+    read: authenticatedOrPublished,
     update: authenticated,
   },
   versions: {
@@ -35,4 +36,7 @@ export const Header: GlobalConfig = {
       ],
     },
   ],
+  hooks: {
+    afterChange: [revalidateGlobalAfterChange],
+  },
 };

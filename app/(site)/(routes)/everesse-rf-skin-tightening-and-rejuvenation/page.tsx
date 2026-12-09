@@ -387,3 +387,5 @@ export default function EveresseRfPage() {
     </>
   );
 }
+
+export const revalidate = 300;

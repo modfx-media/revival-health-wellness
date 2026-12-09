@@ -295,3 +295,5 @@ export default async function CityHubPage({
     </>
   );
 }
+
+export const revalidate = 300;

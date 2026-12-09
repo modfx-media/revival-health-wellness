@@ -81,3 +81,5 @@ export default function WeightLossPage() {
     </>
   );
 }
+
+export const revalidate = 300;

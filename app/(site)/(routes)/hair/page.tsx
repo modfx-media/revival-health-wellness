@@ -281,3 +281,5 @@ export default function HairPage() {
     </>
   );
 }
+
+export const revalidate = 300;

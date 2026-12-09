@@ -30,7 +30,7 @@ export function generateStaticParams(): Params[] {
 
 /** Published CMS slugs that are not in the designed list still render. */
 export const dynamicParams = true;
-export const revalidate = 60;
+export const revalidate = 300;
 
 /** The post's own cover. A missing image stays empty instead of a shared default. */
 function resolvePost(post: BlogPost) {

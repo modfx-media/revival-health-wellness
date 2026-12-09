@@ -225,3 +225,5 @@ export default function BotoxPage() {
     </>
   );
 }
+
+export const revalidate = 300;

@@ -263,3 +263,5 @@ export default function MicroneedlingPage() {
     </>
   );
 }
+
+export const revalidate = 300;

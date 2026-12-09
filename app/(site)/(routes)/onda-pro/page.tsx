@@ -339,3 +339,5 @@ export default function OctoProOndaPage() {
     </>
   );
 }
+
+export const revalidate = 300;

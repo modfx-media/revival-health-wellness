@@ -373,3 +373,5 @@ export default function EmsculptNeoPage() {
     </>
   );
 }
+
+export const revalidate = 300;

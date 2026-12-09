@@ -389,3 +389,5 @@ export default function TetraProCo2LaserPage() {
     </>
   );
 }
+
+export const revalidate = 300;

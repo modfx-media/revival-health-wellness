@@ -77,3 +77,5 @@ export default function PLongGadsThankYouPage() {
     </>
   );
 }
+
+export const revalidate = 300;

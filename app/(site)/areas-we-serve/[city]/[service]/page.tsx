@@ -449,3 +449,5 @@ export default async function CityServiceLeafPage({
     </>
   );
 }
+
+export const revalidate = 300;
