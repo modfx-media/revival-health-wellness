@@ -182,3 +182,5 @@ export default function HormoneTherapyPage() {
     </>
   );
 }
+
+export const revalidate = 300;

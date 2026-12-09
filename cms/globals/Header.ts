@@ -1,6 +1,7 @@
 import type { GlobalConfig } from "payload";
 
 import { anyone, authenticated } from "../access";
+import { revalidateGlobalAfterChange } from "../hooks";
 
 /**
  * Editorial nav data only. The designed header stays on the public site.
@@ -35,4 +36,7 @@ export const Header: GlobalConfig = {
       ],
     },
   ],
+  hooks: {
+    afterChange: [revalidateGlobalAfterChange],
+  },
 };

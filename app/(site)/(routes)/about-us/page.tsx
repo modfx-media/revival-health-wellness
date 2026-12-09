@@ -85,3 +85,5 @@ export default function AboutUsPage() {
     </>
   );
 }
+
+export const revalidate = 300;

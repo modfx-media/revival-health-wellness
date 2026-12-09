@@ -1,6 +1,7 @@
 import type { GlobalConfig } from "payload";
 
 import { anyone, authenticated } from "../access";
+import { revalidateGlobalAfterChange } from "../hooks";
 
 export const SiteSettings: GlobalConfig = {
   slug: "site-settings",
@@ -24,4 +25,7 @@ export const SiteSettings: GlobalConfig = {
       relationTo: "media",
     },
   ],
+  hooks: {
+    afterChange: [revalidateGlobalAfterChange],
+  },
 };

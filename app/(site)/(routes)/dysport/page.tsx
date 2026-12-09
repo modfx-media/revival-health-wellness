@@ -185,3 +185,5 @@ export default function DysportPage() {
     </>
   );
 }
+
+export const revalidate = 300;

@@ -222,3 +222,5 @@ export default function VitaminInjectionsPage() {
     </>
   );
 }
+
+export const revalidate = 300;

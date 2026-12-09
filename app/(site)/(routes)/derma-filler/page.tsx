@@ -386,3 +386,5 @@ export default function DermaFillerPage() {
     </>
   );
 }
+
+export const revalidate = 300;

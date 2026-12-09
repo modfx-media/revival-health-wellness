@@ -28,3 +28,5 @@ export default function WeightlossOfferLandingPage() {
     </>
   );
 }
+
+export const revalidate = 300;

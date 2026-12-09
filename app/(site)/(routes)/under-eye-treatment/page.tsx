@@ -268,3 +268,5 @@ export default function UnderEyeTreatmentPage() {
     </>
   );
 }
+
+export const revalidate = 300;

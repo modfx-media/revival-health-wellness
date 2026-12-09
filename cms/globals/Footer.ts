@@ -1,6 +1,7 @@
 import type { GlobalConfig } from "payload";
 
 import { anyone, authenticated } from "../access";
+import { revalidateGlobalAfterChange } from "../hooks";
 
 /** Editorial footer data. The designed footer component is not replaced. */
 export const Footer: GlobalConfig = {
@@ -39,4 +40,7 @@ export const Footer: GlobalConfig = {
       ],
     },
   ],
+  hooks: {
+    afterChange: [revalidateGlobalAfterChange],
+  },
 };

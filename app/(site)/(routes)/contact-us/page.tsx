@@ -154,3 +154,5 @@ export default function ContactUsPage() {
     </>
   );
 }
+
+export const revalidate = 300;

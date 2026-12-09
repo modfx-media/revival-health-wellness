@@ -342,3 +342,5 @@ export default function RestylanePage() {
     </>
   );
 }
+
+export const revalidate = 300;

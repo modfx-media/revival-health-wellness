@@ -54,3 +54,5 @@ fbq('track', 'PageView');`}
     </>
   );
 }
+
+export const revalidate = 300;

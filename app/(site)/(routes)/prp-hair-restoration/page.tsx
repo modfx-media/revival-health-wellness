@@ -221,3 +221,5 @@ export default function PrpHairRestorationPage() {
     </>
   );
 }
+
+export const revalidate = 300;

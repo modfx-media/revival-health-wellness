@@ -303,3 +303,5 @@ export default function AestheticsPage() {
     </>
   );
 }
+
+export const revalidate = 300;

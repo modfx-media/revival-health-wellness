@@ -25,6 +25,8 @@ const inter = Inter({
   display: "swap",
 });
 
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://revivalhealthandwellnessgroup.com"),
   title: {

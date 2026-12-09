@@ -407,3 +407,5 @@ export default function Aura3DPage() {
     </>
   );
 }
+
+export const revalidate = 300;

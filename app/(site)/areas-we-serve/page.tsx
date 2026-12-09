@@ -243,3 +243,5 @@ export default function AreasWeServeIndexPage() {
     </>
   );
 }
+
+export const revalidate = 300;

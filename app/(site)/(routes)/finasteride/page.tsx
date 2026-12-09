@@ -195,3 +195,5 @@ export default function FinasteridePage() {
     </>
   );
 }
+
+export const revalidate = 300;
