@@ -2,6 +2,7 @@ import { draftMode } from "next/headers";
 import React from "react";
 
 import { isDesignedRoute } from "@/lib/cms/designed-routes";
+import { shouldRenderRoutedContent } from "@/lib/cms/public-query";
 import { queryRoutedContentByPath } from "@/lib/cms/queries";
 import { withCMS } from "@/lib/cms/safe";
 
@@ -42,7 +43,7 @@ export async function CMSRoute({
   }
 
   const routed = await withCMS(() => queryRoutedContentByPath(path), null);
-  if (!routed) return children;
+  if (!routed || !shouldRenderRoutedContent(routed.doc, draft)) return children;
 
   return (
     <>

@@ -4,6 +4,7 @@ import { BLOG_POSTS, type BlogPost } from "@/lib/content/blog";
 
 import { cmsDocToBlogPost, mergeBlogPosts, publicBlogPosts, type CmsBlogSource } from "./blog-posts";
 import { listLivePublishedBlogPosts, loadLivePublishedBlog } from "./live-posts";
+import { publicDoc, publicReadOptions, withPublishedStatus } from "./public-query";
 import { getCms, queryRoutedContentByPath, type CmsDoc } from "./queries";
 import { withCMS } from "./safe";
 
@@ -16,16 +17,15 @@ export const listPublishedBlogPosts = cache(async (): Promise<BlogPost[]> => {
     const result = await cms.find({
       collection: "posts",
       depth: 1,
-      draft: false,
-      overrideAccess: false,
       limit: 100,
       page,
       sort: "-publishDate",
-      where: {
-        _status: { equals: "published" },
-      },
+      ...publicReadOptions(false),
+      where: withPublishedStatus(undefined, false),
     });
-    docs.push(...(result.docs as CmsDoc[]));
+    docs.push(
+      ...(result.docs as CmsDoc[]).filter((doc) => publicDoc(doc, false)),
+    );
     if (!result.hasNextPage) break;
     page += 1;
   }

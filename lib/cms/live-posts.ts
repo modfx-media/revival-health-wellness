@@ -31,7 +31,9 @@ export const listLivePublishedDocs = cache(async (): Promise<CmsDoc[]> => {
       if (!response.ok) break;
 
       const data = (await response.json()) as PostsPage;
-      docs.push(...(data.docs ?? []));
+      docs.push(
+        ...(data.docs ?? []).filter((doc) => doc._status !== "draft"),
+      );
       if (!data.hasNextPage) break;
     }
   } catch (error) {

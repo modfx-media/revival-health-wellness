@@ -1,13 +1,13 @@
 import type { GlobalConfig } from "payload";
 
-import { anyone, authenticated } from "../access";
+import { authenticated, authenticatedOrPublished } from "../access";
 import { revalidateGlobalAfterChange } from "../hooks";
 
 export const SiteSettings: GlobalConfig = {
   slug: "site-settings",
   label: "Site Settings",
   access: {
-    read: anyone,
+    read: authenticatedOrPublished,
     update: authenticated,
   },
   versions: {

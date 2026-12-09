@@ -1,13 +1,13 @@
 import type { GlobalConfig } from "payload";
 
-import { anyone, authenticated } from "../access";
+import { authenticated, authenticatedOrPublished } from "../access";
 import { revalidateGlobalAfterChange } from "../hooks";
 
 /** Editorial footer data. The designed footer component is not replaced. */
 export const Footer: GlobalConfig = {
   slug: "footer",
   access: {
-    read: anyone,
+    read: authenticatedOrPublished,
     update: authenticated,
   },
   versions: {
