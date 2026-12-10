@@ -40,6 +40,9 @@ export type PageHeroProps = {
   gallery?: string[];
   /** Descriptive alt text aligned with `gallery`. Falls back to a clinic alt. */
   galleryAlts?: string[];
+  /** Photo shown beside the copy. Replaces the background slideshow. */
+  sideImage?: string;
+  sideImageAlt?: string;
   /** Primary CTA (defaults to booking). */
   primary?: PrimaryCta;
   /** Optional secondary CTA. */
@@ -59,6 +62,8 @@ export default function PageHero({
   breadcrumbs,
   gallery = HERO.gallery,
   galleryAlts,
+  sideImage,
+  sideImageAlt = "Revival Health and Wellness team",
   primary = { label: "Book Your Free Consultation", href: ZENOTI, external: true },
   secondary,
   showTrustBar = true,
@@ -76,61 +81,69 @@ export default function PageHero({
 
   const [active, setActive] = useState(0);
   useEffect(() => {
-    if (gallery.length < 2) return;
+    if (sideImage || gallery.length < 2) return;
     const t = setInterval(
       () => setActive((i) => (i + 1) % gallery.length),
       5500,
     );
     return () => clearInterval(t);
-  }, [gallery.length]);
+  }, [gallery.length, sideImage]);
 
   return (
     <section
       ref={ref}
       className={
         "relative flex items-center overflow-hidden bg-revival-dark " +
-        (compact
-          ? "min-h-[60svh] py-0"
-          : "py-0 lg:min-h-[86svh]")
+        (sideImage
+          ? "py-0"
+          : compact
+            ? "min-h-[60svh] py-0"
+            : "py-0 lg:min-h-[86svh]")
       }
     >
       {/* ── Cinematic background slideshow ─────────────────────────────── */}
-      <motion.div style={{ y: bgY }} className="absolute inset-0 z-0">
-        <AnimatePresence mode="sync">
-          <motion.div
-            key={active}
-            initial={{ opacity: 0, scale: 1.1 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{
-              opacity: { duration: 1.6, ease: EASE },
-              scale: { duration: 7, ease: "easeOut" },
-            }}
-            className="absolute inset-0"
-          >
-            <Image
-              src={gallery[active]}
-              alt={
-                galleryAlts?.[active] ||
-                galleryAlts?.[0] ||
-                "Revival Health and Wellness clinic in Las Vegas"
-              }
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover"
-            />
-          </motion.div>
-        </AnimatePresence>
-      </motion.div>
+      {!sideImage && (
+        <motion.div style={{ y: bgY }} className="absolute inset-0 z-0">
+          <AnimatePresence mode="sync">
+            <motion.div
+              key={active}
+              initial={{ opacity: 0, scale: 1.1 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{
+                opacity: { duration: 1.6, ease: EASE },
+                scale: { duration: 7, ease: "easeOut" },
+              }}
+              className="absolute inset-0"
+            >
+              <Image
+                src={gallery[active]}
+                alt={
+                  galleryAlts?.[active] ||
+                  galleryAlts?.[0] ||
+                  "Revival Health and Wellness clinic in Las Vegas"
+                }
+                fill
+                priority
+                sizes="100vw"
+                className="object-cover"
+              />
+            </motion.div>
+          </AnimatePresence>
+        </motion.div>
+      )}
 
-      {/* Left-weighted dark gradient for legibility */}
-      <motion.div
-        style={{ opacity: overlayOpacity }}
-        className="absolute inset-0 z-[1] bg-gradient-to-r from-revival-dark via-revival-dark/85 to-revival-dark/30"
-      />
+      {/* Left-weighted dark gradient for legibility over a photo background */}
+      {!sideImage && (
+        <motion.div
+          style={{ opacity: overlayOpacity }}
+          className="absolute inset-0 z-[1] bg-gradient-to-r from-revival-dark via-revival-dark/85 to-revival-dark/30"
+        />
+      )}
       {/* Vertical top/bottom fades */}
-      <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-revival-dark/70 via-transparent to-revival-dark" />
+      {!sideImage && (
+        <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-revival-dark/70 via-transparent to-revival-dark" />
+      )}
       {/* Warm gold tint */}
       <div className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_70%_40%,rgba(201,169,110,0.18),transparent_60%)]" />
 
@@ -154,17 +167,23 @@ export default function PageHero({
       <div
         className={
           "relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 " +
-          (compact
-            ? "pb-16 pt-[112px] lg:pb-24 lg:pt-[140px]"
-            : "pb-20 pt-[112px] lg:pb-32 lg:pt-[168px]")
+          (sideImage ? "grid items-center gap-8 lg:grid-cols-2 lg:gap-12 lg:place-items-center " : "") +
+          (sideImage
+            ? "pb-16 pt-[104px] lg:pb-20 lg:pt-[120px]"
+            : compact
+              ? "pb-16 pt-[112px] lg:pb-24 lg:pt-[140px]"
+              : "pb-20 pt-[112px] lg:pb-32 lg:pt-[168px]")
         }
       >
         <motion.div
-          style={{ y: contentY }}
+          style={sideImage ? undefined : { y: contentY }}
           variants={container}
           initial="hidden"
           animate="visible"
-          className="mx-auto max-w-3xl text-center lg:mx-0 lg:text-left"
+          className={
+            "mx-auto w-full max-w-3xl self-center text-center lg:mx-0 lg:text-left" +
+            (sideImage ? " lg:max-w-xl" : "")
+          }
         >
           {breadcrumbs && breadcrumbs.length > 0 && (
             <motion.nav
@@ -202,9 +221,11 @@ export default function PageHero({
             variants={item}
             className="mt-7 text-white drop-shadow-[0_2px_20px_rgba(0,0,0,0.5)]"
             style={{
-              fontSize: compact
-                ? "clamp(2.25rem, 4.2vw, 4rem)"
-                : "clamp(2.6rem, 5vw, 4.75rem)",
+              fontSize: sideImage
+                ? "clamp(2.1rem, 3.4vw, 3.4rem)"
+                : compact
+                  ? "clamp(2.25rem, 4.2vw, 4rem)"
+                  : "clamp(2.6rem, 5vw, 4.75rem)",
               lineHeight: 1.08,
             }}
           >
@@ -214,7 +235,10 @@ export default function PageHero({
           {description && (
             <motion.p
               variants={item}
-              className="mx-auto mt-7 max-w-2xl text-lg font-light leading-relaxed text-revival-cream/90 lg:mx-0"
+              className={
+              "mx-auto max-w-2xl font-light leading-relaxed text-revival-cream/90 lg:mx-0 " +
+              (sideImage ? "mt-4 text-base" : "mt-7 text-lg")
+            }
             >
               {description}
             </motion.p>
@@ -222,7 +246,10 @@ export default function PageHero({
 
           <motion.div
             variants={item}
-            className="mt-9 flex flex-wrap items-center justify-center gap-4 lg:justify-start"
+            className={
+              (sideImage ? "mt-6" : "mt-9") +
+              " flex flex-wrap items-center justify-center gap-4 lg:justify-start"
+            }
           >
             <a
               href={primary.href}
@@ -254,7 +281,10 @@ export default function PageHero({
           {showTrustBar && !compact && (
             <motion.div
               variants={item}
-              className="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 lg:justify-start"
+              className={
+                (sideImage ? "mt-6" : "mt-12") +
+                " flex flex-wrap items-center justify-center gap-x-8 gap-y-4 lg:justify-start"
+              }
             >
               <div className="flex items-center gap-2">
                 <span className="flex">
@@ -279,7 +309,10 @@ export default function PageHero({
           {words && words.length > 0 && !compact && (
             <motion.div
               variants={item}
-              className="mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-tagline text-xs text-revival-gold/90 lg:justify-start"
+              className={
+                (sideImage ? "mt-4" : "mt-8") +
+                " flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-tagline text-xs text-revival-gold/90 lg:justify-start"
+              }
             >
               {words.map((w, i) => (
                 <span key={w} className="flex items-center gap-4">
@@ -295,10 +328,32 @@ export default function PageHero({
             </motion.div>
           )}
         </motion.div>
+
+        {sideImage && (
+          <motion.figure
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.85, ease: EASE, delay: 0.2 }}
+            className="mx-auto w-full max-w-md self-center lg:mx-0 lg:max-w-lg"
+          >
+            <div className="overflow-hidden rounded-[1.5rem] border border-white/15 bg-revival-charcoal shadow-[0_24px_60px_-24px_rgba(0,0,0,0.7)]">
+              <Image
+                src={sideImage}
+                alt={sideImageAlt}
+                width={1448}
+                height={1086}
+                priority
+                quality={100}
+                sizes="(max-width: 768px) 100vw, 1448px"
+                className="h-auto max-h-[340px] w-full object-cover object-top sm:max-h-[380px]"
+              />
+            </div>
+          </motion.figure>
+        )}
       </div>
 
       {/* Scroll cue */}
-      {!compact && (
+      {!compact && !sideImage && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}

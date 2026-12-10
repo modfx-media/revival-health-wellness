@@ -61,10 +61,8 @@ export default function ContactUsPage() {
           </>
         }
         description="Ready to start your journey? Reach out and we'll help you take the first step - by phone, text, or online. All new-patient consultations are complimentary."
-        gallery={[
-          "/images/contact/IMG_5949.jpeg",
-          "/images/contact/IMG_7311.jpeg",
-        ]}
+        sideImage="/images/contact/team-image.png"
+        sideImageAlt="The Revival Health and Wellness team at the Las Vegas clinic"
       />
 
       <ContactFormSection />
