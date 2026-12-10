@@ -92,7 +92,7 @@ export const PRIMARY_NAV: NavItem[] = [
         children: [
           { label: "Skin Overview", href: "/skin/" },
           { label: "ONDA Pro Body Contouring and Fat Reduction", href: "/onda-pro/" },
-          { label: "K-Luxe", href: "/k-luxe/" },
+          { label: "K-Luxe - Skin Rejuvenation", href: "/k-luxe/" },
           {
             label: "Everesse RF Skin Tightening",
             href: "/everesse-rf-skin-tightening-and-rejuvenation/",
