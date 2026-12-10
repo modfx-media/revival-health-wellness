@@ -112,6 +112,13 @@ export const TEAM: TeamMember[] = [
     image: "/images/about/team/carola-villasenor.png",
     bio: "Carola Villasenor serves as a Lead Medical Assistant at Revival Health and Wellness. Carola has been an integral part of Revival Health and Wellness for five years, bringing her passion for optimizing patient health and wellness to every interaction. As a bilingual team member, she takes pride in helping patients achieve their goals through personalized care and support. Currently pursuing her education to become a registered nurse, Carola is dedicated to expanding her expertise to further enhance the patient experience. Her compassion, commitment to growth, and drive to make a meaningful impact make her a vital member of the Revival Health and Wellness team.",
   },
+  {
+    name: "Carina Gonzalez",
+    role: "Nurse Practitioner",
+    initials: "CG",
+    image: "/images/about/team/carina-gonzalez.png",
+    bio: "Carina Gonzalez is a Nurse Practitioner at Revival Health and Wellness. She has always had a passion for helping others and making a positive impact in their lives. That passion led her into nursing, where she began her career in critical care, caring for patients during some of life's most challenging moments. Today, Carina is passionate about helping individuals optimize their health, confidence, and overall well-being. She believes that true wellness comes from feeling your best both inside and out. Through hormone optimization, weight management, sexual wellness therapies, and aesthetics, she is dedicated to helping patients achieve lasting results and become the healthiest version of themselves. As a proud mother of three boys, Carina understands the importance of balancing family, career, and self-care. She is committed to providing personalized care and building meaningful relationships with every patient, helping them look, feel, and live their very best.",
+  },
 ];
 
 export const TESTIMONIALS_INTRO = {
