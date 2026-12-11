@@ -116,7 +116,7 @@ export const TEAM: TeamMember[] = [
     name: "Carina Gonzalez",
     role: "Nurse Practitioner",
     initials: "CG",
-    image: "/images/about/team/carina-gonzalez.png",
+    image: "/images/about/team/carina-gonzalez-revised.png",
     bio: "Carina Gonzalez is a Nurse Practitioner at Revival Health and Wellness. She has always had a passion for helping others and making a positive impact in their lives. That passion led her into nursing, where she began her career in critical care, caring for patients during some of life's most challenging moments. Today, Carina is passionate about helping individuals optimize their health, confidence, and overall well-being. She believes that true wellness comes from feeling your best both inside and out. Through hormone optimization, weight management, sexual wellness therapies, and aesthetics, she is dedicated to helping patients achieve lasting results and become the healthiest version of themselves. As a proud mother of three boys, Carina understands the importance of balancing family, career, and self-care. She is committed to providing personalized care and building meaningful relationships with every patient, helping them look, feel, and live their very best.",
   },
 ];
