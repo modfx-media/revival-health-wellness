@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Calendar, Newspaper } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Newspaper } from "lucide-react";
 import { BLOGS } from "@/lib/content/home";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -139,11 +139,7 @@ export default function BlogsSection() {
               <p className="relative mt-4 max-w-xl font-light leading-relaxed text-revival-cream/80">
                 {featured.excerpt}
               </p>
-              <div className="relative mt-6 flex items-center justify-between">
-                <span className="inline-flex items-center gap-2 text-sm font-light text-revival-cream/60">
-                  <Calendar className="h-4 w-4" />
-                  {featured.date}
-                </span>
+              <div className="relative mt-6 flex items-center justify-end">
                 <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-revival-gold to-[#8a5a2b] text-revival-dark shadow-lg transition-transform duration-300 group-hover:scale-110">
                   <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:rotate-12" />
                 </span>
@@ -172,9 +168,6 @@ export default function BlogsSection() {
                     <div className="flex items-center gap-3 text-xs">
                       <span className="rounded-full bg-revival-gold/15 px-2.5 py-0.5 font-medium uppercase tracking-wide text-revival-gold">
                         {post.category}
-                      </span>
-                      <span className="font-light text-revival-cream/50">
-                        {post.date}
                       </span>
                     </div>
                     <h3 className="mt-2 line-clamp-2 font-heading text-lg font-medium leading-snug text-white transition-colors group-hover:text-revival-gold">

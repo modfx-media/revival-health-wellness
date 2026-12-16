@@ -6,7 +6,6 @@ import { motion } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
-  Calendar,
   ChevronDown,
   Clock,
   Sparkles,
@@ -15,7 +14,6 @@ import {
   List,
 } from "lucide-react";
 import { useEffect, useMemo, useState, Fragment, type ReactNode } from "react";
-import { formatBlogDate } from "@/lib/cms/dates";
 import type { BlogPost } from "@/lib/content/blog";
 import PortraitFrame from "@/components/ui/PortraitFrame";
 import CoverImage from "./CoverImage";
@@ -188,12 +186,7 @@ export default function BlogPostContent({
                 </span>
               </div>
             )}
-            <span aria-hidden className="hidden h-6 w-px bg-white/15 sm:block" />
-            <span className="inline-flex items-center gap-1.5">
-              <Calendar className="h-4 w-4 text-revival-gold" />
-              {formatBlogDate(post.date, "long")}
-            </span>
-            <span aria-hidden className="hidden h-6 w-px bg-white/15 sm:block" />
+            {post.author ? <span aria-hidden className="hidden h-6 w-px bg-white/15 sm:block" /> : null}
             <span className="inline-flex items-center gap-1.5">
               <Clock className="h-4 w-4 text-revival-gold" />
               {post.readMinutes} min read
@@ -552,7 +545,7 @@ export default function BlogPostContent({
                   </div>
                   <div className="p-5">
                     <p className="text-[0.65rem] uppercase tracking-[0.15em] text-revival-charcoal/50">
-                      {formatBlogDate(r.date)} · {r.readMinutes} min
+                      {r.readMinutes} min
                     </p>
                     <h3 className="mt-2 font-heading text-lg leading-tight text-revival-dark">
                       {r.title}

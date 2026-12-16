@@ -47,9 +47,6 @@ export default function BlogCard({
           <p className="text-sm leading-relaxed text-revival-charcoal/80">
             {post.excerpt}
           </p>
-          {post.date ? (
-            <time className="text-xs text-revival-charcoal/60">{post.date}</time>
-          ) : null}
         </div>
       </Link>
     </article>
