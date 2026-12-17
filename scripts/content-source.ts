@@ -14,6 +14,7 @@ import {
   type PageKind,
 } from "../lib/cms/site-paths";
 import { absoluteURL, normalizePath } from "../lib/cms/url";
+import { servicePageDefaults, type ServicePageContent } from "../lib/content/service-pages";
 import { getAllGeoPages } from "../lib/locations";
 
 const ORIGIN = "https://revivalhealthandwellnessgroup.com";
@@ -42,6 +43,9 @@ export type ContentRecord = {
   metaDescription?: string;
   canonicalUrl?: string;
   relatedSlugs?: string[];
+  /** Pages are imported as drafts so publishing stays a manual step. */
+  status?: "draft";
+  servicePage?: ServicePageContent;
 };
 
 export type ContentExport = {
@@ -282,6 +286,13 @@ export function buildExport(): ContentExport {
   }
 
   records.push(...authors.values(), ...categories.values());
+
+  for (const record of records) {
+    if (record.collection !== "pages") continue;
+    record.status = "draft";
+    const servicePage = servicePageDefaults(record.path);
+    if (servicePage) record.servicePage = servicePage;
+  }
 
   return {
     version: 1,

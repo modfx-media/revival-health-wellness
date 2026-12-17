@@ -4,6 +4,8 @@ import fs from "fs";
 
 import { SUB_SERVICES } from "../lib/cms/site-paths";
 import { BLOG_POSTS } from "../lib/content/blog";
+import { servicePageDefaults } from "../lib/content/service-pages";
+import { getAllGeoPages } from "../lib/locations";
 import { buildExport, type ContentExport } from "./content-source";
 
 const file = process.argv.slice(2).find((arg) => arg.endsWith(".json"));
@@ -40,6 +42,31 @@ const problems = [
 ];
 
 if (exported.version !== 1) problems.push("export version is not 1");
+
+const pageRecords = exported.records.filter((record) => record.collection === "pages");
+for (const record of pageRecords) {
+  if (record.status !== "draft") problems.push(`page is not a draft ${record.path}`);
+}
+
+const servicePaths = [
+  "/iv-hydration",
+  ...getAllGeoPages().map((page) => `/${page.slug}`),
+];
+for (const path of servicePaths) {
+  const record = pageRecords.find((item) => item.path === path);
+  const defaults = servicePageDefaults(path);
+  if (!record) {
+    problems.push(`missing service page ${path}`);
+    continue;
+  }
+  if (!defaults) {
+    problems.push(`missing service defaults ${path}`);
+    continue;
+  }
+  if (JSON.stringify(record.servicePage) !== JSON.stringify(defaults)) {
+    problems.push(`service copy does not match designed defaults ${path}`);
+  }
+}
 
 if (problems.length) {
   console.error(problems.join("\n"));
