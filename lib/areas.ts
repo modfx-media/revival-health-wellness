@@ -1287,7 +1287,7 @@ export const SERVICES: Service[] = [
     ],
     pillarHref: "/k-luxe/",
     heroImage: "/images/xerf/Xerf-Device-Front-No-arm-plus-logo-on-screen-1.png",
-    live: SHARED_LIVE,
+    live: false,
   },
   {
     slug: "aura-3d",

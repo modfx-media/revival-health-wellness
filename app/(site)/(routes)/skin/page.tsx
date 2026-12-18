@@ -46,13 +46,6 @@ const SKIN_SERVICES = [
       "Restylane is a hyaluronic acid filler for lips and smile lines. Appointments are typically under an hour, and added volume can be seen almost immediately. Your injector matches the gel to the look you want.",
   },
   {
-    label: "K-Luxe",
-    href: "/k-luxe/",
-    image: "/images/xerf/xerf-card.jpg",
-    blurb:
-      "K-Luxe pairs Cynosure Lutronic XERF skin tightening with the Ultra Laser MD for tone, texture, and sun damage. One treatment plan, built around the name patients already know.",
-  },
-  {
     label: "Kybella",
     href: "/kybella/",
     image: "/images/skin/kybella1-e1756330196741.jpg",

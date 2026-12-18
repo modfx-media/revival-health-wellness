@@ -7,6 +7,7 @@ import {
   CONTENT_PAGES,
   LOW_PRIORITY_PAGES,
   PILLAR_SERVICES,
+  HIDDEN_FRONTEND_SLUGS,
   SUB_SERVICES,
   UTILITY_PAGES,
 } from "@/lib/cms/site-paths";
@@ -62,7 +63,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.9,
   }));
 
-  const subServices: MetadataRoute.Sitemap = SUB_SERVICES.map((slug) => ({
+  const hiddenSlugs = new Set<string>(HIDDEN_FRONTEND_SLUGS);
+  const subServices: MetadataRoute.Sitemap = SUB_SERVICES.filter(
+    (slug) => !hiddenSlugs.has(slug),
+  ).map((slug) => ({
     url: url(`/${slug}/`),
     lastModified: now,
     changeFrequency: "monthly",

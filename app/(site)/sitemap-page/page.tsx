@@ -164,7 +164,6 @@ const BODY_SKIN: SitemapGroup = {
       href: "/everesse-rf-skin-tightening-and-rejuvenation/",
     },
     { label: "Xerf Skin Tightening", href: "/xerf/" },
-    { label: "K-Luxe with Ultra Laser MD", href: "/k-luxe/" },
     { label: "Microneedling", href: "/microneedling/" },
     { label: "CO2 Laser Treatments", href: "/co2-laser-treatments/" },
     { label: "Deka Tetra Pro CO2 Laser", href: "/tetra-pro-co2-laser/" },

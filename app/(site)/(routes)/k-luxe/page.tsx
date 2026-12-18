@@ -1,6 +1,7 @@
 import { cmsPageMetadata } from "@/lib/cms/generateMeta";
 import Image from "next/image";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { buildMetadata } from "@/lib/metadata";
 import {
   serviceSchema,
@@ -18,10 +19,12 @@ import {
 
 const TITLE = "K-Luxe with Ultra Laser MD";
 const PATH = "/k-luxe/";
+const PAGE_PUBLIC: boolean = false;
 const DESCRIPTION =
   "K-Luxe in Las Vegas pairs Cynosure Lutronic XERF with the Ultra Laser MD for firmer skin, clearer tone, and smoother texture. Book a consultation at Revival Health and Wellness.";
 
 export async function generateMetadata() {
+  if (!PAGE_PUBLIC) notFound();
   const fallback = buildMetadata({
     title: TITLE,
     description: DESCRIPTION,
@@ -88,6 +91,7 @@ const FAQS = [
 ];
 
 export default function KLuxePage() {
+  if (!PAGE_PUBLIC) notFound();
   return (
     <>
       <script
