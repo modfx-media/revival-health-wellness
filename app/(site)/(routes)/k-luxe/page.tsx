@@ -53,7 +53,7 @@ const FAQS = [
   {
     question: "What is K-Luxe?",
     answer:
-      "K-Luxe is the Cynosure Lutronic name for a coordinated plan that pairs XERF with the Ultra Laser MD. XERF addresses firmness in the deeper skin. Ultra addresses tone, texture, and pigment at the surface. It is one treatment plan, not a third device.",
+      "K-Luxe is a Cynosure Lutronic treatment that pairs XERF with the Ultra Laser MD. XERF addresses firmness in the deeper skin. Ultra addresses tone, texture, and pigment at the surface.",
   },
   {
     question: "What is the Ultra Laser MD?",
@@ -61,9 +61,9 @@ const FAQS = [
       "Ultra Laser MD is Cynosure Lutronic’s LaseMD Ultra, a 1927 nm non-ablative fractional thulium laser. It creates microscopic treatment zones that support skin revitalization and is indicated for soft-tissue coagulation, actinic keratosis, and benign pigmented lesions such as lentigos, solar lentigos, and freckles.",
   },
   {
-    question: "Why isn’t there a separate Ultra page?",
+    question: "Can I have XERF without Ultra?",
     answer:
-      "K-Luxe is the name patients recognize, so this page is built around it and features the Ultra Laser MD here. XERF already has its own page because it is also offered on its own. Ultra does not have a separate page.",
+      "Yes. XERF is also offered on its own when firmness is the main concern. Your provider looks at your skin and tells you whether K-Luxe, Ultra, or XERF alone is the right plan.",
   },
   {
     question: "Does K-Luxe hurt?",
@@ -83,7 +83,7 @@ const FAQS = [
   {
     question: "Who makes these devices?",
     answer:
-      "Both XERF and the Ultra Laser MD are Cynosure Lutronic devices. They are used within their clearances. K-Luxe is the treatment name for using them together.",
+      "Both XERF and the Ultra Laser MD are Cynosure Lutronic devices. K-Luxe uses them together.",
   },
 ];
 
@@ -126,7 +126,7 @@ export default function KLuxePage() {
             with Ultra Laser MD
           </>
         }
-        description="The treatment patients ask for by name. K-Luxe pairs Cynosure Lutronic XERF for firmness with the Ultra Laser MD for tone, texture, and sun-damaged skin."
+        description="K-Luxe pairs Cynosure Lutronic XERF for firmness with the Ultra Laser MD for tone, texture, and sun-damaged skin, in one visit."
         gallery={["/images/k-luxe/k-luxe-banner.png"]}
         galleryAlts={[
           "K-Luxe treatment with the handpiece resting on the cheek",
@@ -141,18 +141,18 @@ export default function KLuxePage() {
               Cynosure Lutronic
             </p>
             <h2 className="mt-4 font-heading text-3xl leading-[1.1] text-revival-dark sm:text-4xl">
-              One page for K-Luxe. Ultra Laser MD is featured here.
+              Firmness and a clearer surface.
             </h2>
             <div className="mt-6 space-y-5 text-base font-light leading-relaxed text-revival-charcoal/85 sm:text-lg">
               <p>
-                K-Luxe is not a separate machine. It is Cynosure Lutronic’s name for using two of their devices in one plan. XERF works deeper, for skin that has lost firmness. The Ultra Laser MD works on what you see in the mirror: tone, texture, and pigment from the sun.
+                K-Luxe treats firmness and the surface of the skin. XERF uses radiofrequency on the deeper tissue, where the skin has lost firmness. The Ultra Laser MD then works on the surface, for tone, texture, and pigment from the sun.
               </p>
               <p>
-                Most people recognize K-Luxe, so this page is built around that name. Ultra does not have its own page. If you want the tightening device on its own,{" "}
+                When firmness is the only concern,{" "}
                 <Link href="/xerf/" className="text-revival-gold underline-offset-4 hover:underline">
                   XERF skin tightening
                 </Link>{" "}
-                is already here.
+                can be scheduled on its own. Your provider decides after looking at your skin.
               </p>
             </div>
           </div>
@@ -165,12 +165,12 @@ export default function KLuxePage() {
               className="h-auto w-full max-w-sm"
             />
             <p className="mt-6 text-sm font-light leading-relaxed text-revival-charcoal/80">
-              XERF and the Ultra Laser MD are Cynosure Lutronic devices. The logo patients already know stays with the treatment so the technology is easy to recognize.
+              XERF and the Ultra Laser MD are both Cynosure Lutronic devices, used together in a K-Luxe visit.
             </p>
             <ul className="mt-6 space-y-3 text-sm text-revival-charcoal/85">
-              <li>K-Luxe: the plan patients ask for</li>
+              <li>K-Luxe: XERF and Ultra in one visit</li>
               <li>Ultra Laser MD: 1927 nm fractional thulium laser</li>
-              <li>XERF: radiofrequency firmness, linked from this page</li>
+              <li>XERF: radiofrequency for deeper firmness</li>
             </ul>
           </div>
         </div>
@@ -215,7 +215,7 @@ export default function KLuxePage() {
               K-Luxe, XERF and Ultra together
             </h2>
             <p className="mt-5 text-base font-light leading-relaxed text-revival-charcoal/80 sm:text-lg">
-              Cynosure Lutronic’s reel for the treatment patients ask for by name. Ultra Laser MD is part of this visit, not a separate page.
+              A short look at how XERF and the Ultra Laser MD are used together in a K-Luxe visit.
             </p>
           </div>
           <div className="mx-auto mt-10 w-full max-w-[340px]">
@@ -267,10 +267,10 @@ export default function KLuxePage() {
           </h2>
           <div className="mt-6 max-w-3xl space-y-5 text-base font-light leading-relaxed text-revival-charcoal/85 sm:text-lg">
             <p>
-              K-Luxe is the name people already know. Cynosure Lutronic uses it for one appointment that treats the skin from deep to shallow. XERF is done first. It works in the deeper skin to support firmness, with collagen remodeling that continues over the following months. The Ultra Laser MD follows right away.
+              K-Luxe is one appointment that treats the skin from deep to shallow. XERF is done first. It works in the deeper skin to support firmness, with collagen remodeling that continues over the following months. The Ultra Laser MD follows right away.
             </p>
             <p>
-              Ultra stays on this page. It does not get a separate device page. Ultra adds about 15 to 25 minutes in the same visit. The full appointment is about 90 minutes, depending on the area and whether numbing is used.
+              Ultra adds about 15 to 25 minutes in the same visit. The full appointment is about 90 minutes, depending on the area and whether numbing is used.
             </p>
           </div>
           <div className="mt-12 grid gap-6 lg:grid-cols-2">
@@ -278,9 +278,9 @@ export default function KLuxePage() {
               <p className="text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-revival-gold">
                 K-Luxe
               </p>
-              <h3 className="mt-3 font-heading text-2xl text-revival-dark">The plan patients ask for</h3>
+              <h3 className="mt-3 font-heading text-2xl text-revival-dark">One visit for both layers</h3>
               <ul className="mt-6 space-y-3 text-sm font-light leading-relaxed text-revival-charcoal/85 sm:text-base">
-                <li>One appointment, not two separate device pages.</li>
+                <li>One appointment for firmness and the surface.</li>
                 <li>XERF first, for a visible response and longer-term firmness.</li>
                 <li>Ultra next, while collagen underneath keeps remodeling.</li>
                 <li>Immediate improvement at the surface, and revitalization that continues.</li>
@@ -290,7 +290,7 @@ export default function KLuxePage() {
               <p className="text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-revival-gold">
                 Ultra Laser MD
               </p>
-              <h3 className="mt-3 font-heading text-2xl text-revival-dark">Featured on this page</h3>
+              <h3 className="mt-3 font-heading text-2xl text-revival-dark">The surface laser</h3>
               <ul className="mt-6 space-y-3 text-sm font-light leading-relaxed text-revival-charcoal/85 sm:text-base">
                 <li>1927 nm non-ablative fractional thulium laser, also called LaseMD Ultra.</li>
                 <li>Surface tone, texture, brightness, and sun-damaged skin.</li>
@@ -309,10 +309,10 @@ export default function KLuxePage() {
               Before and after
             </p>
             <h2 className="mt-4 font-heading text-3xl leading-[1.1] text-revival-dark sm:text-4xl">
-              Results from the K-Luxe materials
+              Before and after K-Luxe
             </h2>
             <p className="mt-5 text-base font-light leading-relaxed text-revival-charcoal/80 sm:text-lg">
-              Individual results vary. These are the before-and-after cards supplied for this page.
+              Individual results vary. Photos are labeled with the treatment count and the time since treatment.
             </p>
           </div>
           <div className="mt-12 grid gap-8 md:grid-cols-2">
@@ -361,7 +361,7 @@ export default function KLuxePage() {
               After the visit
             </p>
             <h2 className="mt-4 font-heading text-3xl leading-[1.1] text-revival-dark sm:text-4xl">
-              What recovery is described as
+              What the days after can feel like
             </h2>
             <div className="mt-6 space-y-5 text-base font-light leading-relaxed text-revival-charcoal/85 sm:text-lg">
               <p>
@@ -377,8 +377,8 @@ export default function KLuxePage() {
 
       <PillarsGrid
         eyebrow="Ultra Laser MD"
-        heading="What the Ultra laser is here to do"
-        intro="Ultra is the device featured on this page. It is non-ablative, so it creates microscopic treatment zones without taking the surface of the skin off. Settings are adjusted to your skin and your goals."
+        heading="What the Ultra laser treats"
+        intro="Ultra is non-ablative, so it creates microscopic treatment zones without taking the surface of the skin off. Settings are adjusted to your skin and your goals."
         pillars={ULTRA_POINTS}
       />
 
@@ -389,7 +389,7 @@ export default function KLuxePage() {
           {
             label: "XERF Skin Tightening",
             href: "/xerf/",
-            blurb: "The firming half of K-Luxe, also available on its own.",
+            blurb: "Radiofrequency firmness, also available without Ultra.",
           },
           {
             label: "Microneedling",

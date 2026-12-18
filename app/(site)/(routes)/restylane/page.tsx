@@ -130,14 +130,14 @@ export default function RestylanePage() {
           </h2>
           <div className="mt-6 space-y-5 text-base font-light leading-relaxed text-revival-charcoal/85 sm:text-lg">
             <p>
-              Restylane has more than 26 years of clinical use. It is a clear hyaluronic acid gel, the same family of sugar your skin already uses for hydration and elasticity. On this page, the focus is the original Restylane gel for lips and smile lines, and lip treatment for fullness, shape, and lines around the mouth.
+              Restylane has more than 26 years of clinical use. It is a clear hyaluronic acid gel, the same family of sugar your skin already uses for hydration and elasticity. The original Restylane gel is used for lips and smile lines, and for lip treatment when you want fullness, shape, or softer lines around the mouth.
             </p>
             <p>
-              The wider filler menu, including cheeks, chin, and the other Restylane gels, stays on the{" "}
+              Cheeks, chin, and the other Restylane gels are planned as{" "}
               <Link href="/derma-filler/" className="text-revival-gold underline-offset-4 hover:underline">
                 dermal filler
-              </Link>{" "}
-              page. This page is the one you can open from the skin overview.
+              </Link>
+              . Your injector looks at the area and chooses the gel.
             </p>
           </div>
         </div>
@@ -189,7 +189,7 @@ export default function RestylanePage() {
             What lip treatment is used for
           </h2>
           <p className="mt-6 max-w-3xl text-base font-light leading-relaxed text-revival-charcoal/85 sm:text-lg">
-            The lips page covers fullness, shape, and the lines around the mouth. The gel is chosen for the look you want, including how much the lips need to move.
+            Lip treatment is used for fullness, shape, and the lines around the mouth. The gel is chosen for the look you want, including how much the lips need to move.
           </p>
           <div className="mt-12 grid gap-6 sm:grid-cols-2">
             {[
@@ -233,7 +233,7 @@ export default function RestylanePage() {
             Restylane, Silk, and Kysse
           </h2>
           <p className="mt-6 max-w-3xl text-base font-light leading-relaxed text-revival-charcoal/85 sm:text-lg">
-            These are the products the Restylane lips page points to. Cheeks, chin, and the other gels stay on the dermal filler page.
+            These gels are used for the lips and the lines around the mouth.
           </p>
           <div className="mt-12 grid gap-6 lg:grid-cols-3">
             {[
@@ -273,7 +273,7 @@ export default function RestylanePage() {
             After the lips
           </p>
           <h2 className="mt-4 font-heading text-3xl leading-[1.1] text-revival-dark sm:text-4xl">
-            Aftercare from the lip treatment page
+            After lip treatment
           </h2>
           <ul className="mt-8 space-y-4 text-base font-light leading-relaxed text-revival-charcoal/85">
             <li>Use a cold compress to ease swelling.</li>
@@ -318,7 +318,7 @@ export default function RestylanePage() {
           {
             label: "Dermal Filler",
             href: "/derma-filler/",
-            blurb: "The full filler menu, including the wider Restylane collection for cheeks, chin, and folds.",
+            blurb: "Cheeks, chin, folds, and the rest of the Restylane collection.",
           },
           {
             label: "Kybella",
