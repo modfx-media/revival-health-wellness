@@ -261,9 +261,6 @@ export default function RestylanePage() {
               </article>
             ))}
           </div>
-          <p className="mt-8 max-w-3xl text-sm font-light leading-relaxed text-revival-charcoal/75">
-            In a Galderma phase IV study of Restylane Kysse, 98% of subjects were satisfied with how their lips felt to kiss, 96% said the result looked natural, and 3 in 4 had visibly improved lip texture at 8 weeks. The study treated 59 people. Some had Kysse in the lips only. Others also had Refyne or Defyne in smile lines or marionette lines. Individual results vary.
-          </p>
         </div>
       </section>
 
@@ -283,31 +280,6 @@ export default function RestylanePage() {
             <li>Until redness and swelling settle, keep the area away from intense cold or heat, including sun lamps and sunbathing.</li>
             <li>Ask about a follow-up. Your injector’s instructions come first.</li>
           </ul>
-        </div>
-      </section>
-
-      <section className="bg-revival-warm-white py-14 sm:py-16">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-heading text-2xl text-revival-dark sm:text-3xl">Important safety information</h2>
-          <div className="mt-4 space-y-4 text-sm font-light leading-relaxed text-revival-charcoal/80 sm:text-base">
-            <p>
-              The Restylane family is indicated for adults over 21. Restylane and Restylane-L are for moderate to severe facial wrinkles and folds, such as smile lines, and for lip enhancement. Silk is for lip augmentation and lines around the mouth. Kysse is for lip augmentation and upper lip lines.
-            </p>
-            <p>
-              Do not use Restylane if you have had a severe allergy that needed hospital care, if you are allergic to lidocaine or to the gram-positive bacterial proteins used to make hyaluronic acid, or if you have a bleeding disorder. Use in pregnancy or while breastfeeding has not been studied. Treatment waits if the skin has a sore, pimple, rash, or infection.
-            </p>
-            <p>
-              Common effects include swelling, redness, pain, bruising, headache, tenderness, lumps, and itching. Tell your injector about medicines that affect bleeding or the immune system, including aspirin and warfarin, and about plans for lasers or chemical peels. Inflammation can show up later, including after an illness, a vaccine, or dental work, and it often settles with care or on its own. Rare risks include infection and injection into a blood vessel, which can cause serious and possibly permanent injury, including vision problems. Full safety information is on{" "}
-              <a
-                href="https://www.restylaneusa.com/"
-                className="text-revival-gold underline-offset-4 hover:underline"
-                rel="noopener noreferrer"
-              >
-                RestylaneUSA.com
-              </a>
-              . Restylane is a registered trademark of Galderma.
-            </p>
-          </div>
         </div>
       </section>
 
