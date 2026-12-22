@@ -333,6 +333,41 @@ export default function KLuxePage() {
         </div>
       </section>
 
+      <section className="bg-revival-cream py-14 sm:py-20 lg:py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-revival-gold">
+              Before and after
+            </p>
+            <h2 className="mt-4 font-heading text-3xl leading-[1.1] text-revival-dark sm:text-4xl">
+              Photos from treatment
+            </h2>
+            <p className="mt-5 text-base font-light leading-relaxed text-revival-charcoal/80 sm:text-lg">
+              These photos show K-Luxe, XERF plus Ultra. They are not Revival patients. Individual results vary.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-8 md:grid-cols-2">
+            {BEFORE_AFTERS.map((photo) => (
+              <figure
+                key={photo.src}
+                className="overflow-hidden rounded-[1.75rem] border border-revival-gold/15 bg-white"
+              >
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  width={photo.width}
+                  height={photo.height}
+                  className="h-auto w-full object-contain"
+                />
+                <figcaption className="px-5 py-4 text-sm font-light text-revival-charcoal/75">
+                  {photo.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="bg-revival-warm-white py-14 sm:py-20 lg:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-8">
           <div>
@@ -570,30 +605,6 @@ export default function KLuxePage() {
               </ul>
             </article>
           </div>
-          <div className="mt-10 grid items-center gap-8 rounded-[1.75rem] border border-revival-gold/20 bg-white p-6 sm:grid-cols-2 sm:p-10">
-            <div className="flex items-center justify-center">
-              <Image
-                src="/images/k-luxe/be-mask-hd.png"
-                alt="B.E. replenishing face and neck mask"
-                width={830}
-                height={730}
-                quality={100}
-                sizes="(max-width: 640px) 70vw, 280px"
-                className="h-auto w-full max-w-[280px] object-contain"
-              />
-            </div>
-            <div className="flex items-center justify-center">
-              <Image
-                src="/images/k-luxe/ampoules-hd.png"
-                alt="LaseMD skincare ampoules"
-                width={730}
-                height={566}
-                quality={100}
-                sizes="(max-width: 640px) 70vw, 280px"
-                className="h-auto w-full max-w-[280px] object-contain"
-              />
-            </div>
-          </div>
         </div>
       </section>
 
@@ -630,41 +641,6 @@ export default function KLuxePage() {
                 At 90 days, every patient who completed the study was satisfied, and every one had improved texture and tone. Most rated their overall appearance as improved. No serious side effects were reported, and mild effects resolved on their own. This was a small study. It is not a promise of your result.
               </p>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-revival-warm-white py-14 sm:py-20 lg:py-24">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-revival-gold">
-              Before and after
-            </p>
-            <h2 className="mt-4 font-heading text-3xl leading-[1.1] text-revival-dark sm:text-4xl">
-              Photos from treatment
-            </h2>
-            <p className="mt-5 text-base font-light leading-relaxed text-revival-charcoal/80 sm:text-lg">
-              These photos show K-Luxe, XERF plus Ultra. They are not Revival patients. Individual results vary.
-            </p>
-          </div>
-          <div className="mt-12 grid gap-8 md:grid-cols-2">
-            {BEFORE_AFTERS.map((photo) => (
-              <figure
-                key={photo.src}
-                className="overflow-hidden rounded-[1.75rem] border border-revival-gold/15 bg-white"
-              >
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  width={photo.width}
-                  height={photo.height}
-                  className="h-auto w-full object-contain"
-                />
-                <figcaption className="px-5 py-4 text-sm font-light text-revival-charcoal/75">
-                  {photo.caption}
-                </figcaption>
-              </figure>
-            ))}
           </div>
         </div>
       </section>
