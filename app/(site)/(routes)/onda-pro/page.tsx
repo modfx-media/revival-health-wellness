@@ -72,7 +72,7 @@ const FAQS = [
   {
     question: "How many sessions will I need?",
     answer:
-      "Most patients see meaningful results after a series of 3–4 sessions spaced 2–4 weeks apart. Your provider will build a personalized protocol during your consultation based on your goals and the treatment area.",
+      "Most patients see meaningful results after a series of 3–4 sessions spaced 4–6 weeks apart. Your provider will build a personalized protocol during your consultation based on your goals and the treatment area.",
   },
   {
     question: "What does a session feel like?",
