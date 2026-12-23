@@ -120,6 +120,7 @@ export default function PhilosophySection({
                 alt="After treatment"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
+                quality={90}
                 className="object-cover"
               />
               {/* Before (clipped) */}
@@ -132,6 +133,7 @@ export default function PhilosophySection({
                   alt="Before treatment"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
+                  quality={90}
                   className="object-cover"
                 />
                 <span className="absolute left-4 top-4 rounded-full bg-black/55 px-3 py-1 text-[11px] uppercase tracking-widest text-white backdrop-blur">

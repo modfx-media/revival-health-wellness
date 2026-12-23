@@ -14,6 +14,21 @@ import {
 import { ArrowRight, ChevronDown, Star, Sparkles, MapPin } from "lucide-react";
 import { HERO, ZENOTI } from "@/lib/content/home";
 
+/** High-resolution homepage slideshow. Interior pages keep HERO.gallery. */
+const HOME_GALLERY = [
+  "/images/services/skincare-neck-chin.jpg",
+  "/images/aesthetics/vecteezy_ai-generated-dermal-filler-for-woman-patient-bokeh-style_40864874-scaled-e1756150311334.jpeg",
+  "/images/home/Image_20250829_162858_558.jpeg",
+  "/images/services/hormone-therapy.jpg",
+] as const;
+
+const HOME_GALLERY_ALTS = [
+  "Close-up of a patient's neck and jawline after aesthetic skincare",
+  "Dermal filler treatment in a bright clinical setting",
+  "Revival Health and Wellness provider beside a treatment device in the clinic",
+  "Couple smiling outdoors, representing restored energy and wellness",
+] as const;
+
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const container = {
@@ -48,7 +63,7 @@ export default function HeroSection({
   const [active, setActive] = useState(0);
   useEffect(() => {
     const t = setInterval(
-      () => setActive((i) => (i + 1) % HERO.gallery.length),
+      () => setActive((i) => (i + 1) % HOME_GALLERY.length),
       5000,
     );
     return () => clearInterval(t);
@@ -96,18 +111,15 @@ export default function HeroSection({
             className="absolute inset-0"
           >
             <Image
-              src={HERO.gallery[active]}
+              src={HOME_GALLERY[active]}
               alt={
-                [
-                  "Close-up portrait with gold leaf makeup in the homepage hero",
-                  "Revival Health and Wellness homepage hero portrait",
-                  "Warm-toned portrait in the homepage hero slideshow",
-                  "Portrait with gold body paint in the homepage hero",
-                ][active] ?? "Revival Health and Wellness homepage hero"
+                HOME_GALLERY_ALTS[active] ??
+                "Revival Health and Wellness homepage hero"
               }
               fill
               priority
-              sizes="100vw"
+              sizes="110vw"
+              quality={90}
               className="object-cover"
             />
           </motion.div>
@@ -349,7 +361,8 @@ export default function HeroSection({
                 src="/images/services/aesthetics-2.jpg"
                 alt="Smiling couple embracing, representing wellness and confidence"
                 fill
-                sizes="200px"
+                sizes="(max-width: 1024px) 42vw, 240px"
+                quality={90}
                 className="object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-revival-dark/60 via-transparent to-transparent" />
@@ -389,7 +402,8 @@ export default function HeroSection({
                         src={SHOWCASE[active % SHOWCASE.length]}
                         alt="Revival treatment showcase"
                         fill
-                        sizes="344px"
+                        sizes="(max-width: 1024px) 86vw, 420px"
+                        quality={90}
                         className="object-cover"
                       />
                     </motion.div>
@@ -495,7 +509,8 @@ export default function HeroSection({
                       src={src}
                       alt={SHOWCASE_LABELS[i]}
                       fill
-                      sizes="48px"
+                      sizes="96px"
+                      quality={90}
                       className="object-cover"
                     />
                   </Link>
@@ -580,10 +595,10 @@ export default function HeroSection({
 /* ── Floating gold sparks ──────────────────────────────────────────────── */
 
 const SHOWCASE = [
-  "/images/services/aesthetics-and-injectables.jpeg",
+  "/images/aesthetics/vecteezy_ai-generated-dermal-filler-for-woman-patient-bokeh-style_40864874-scaled-e1756150311334.jpeg",
   "/images/services/body-contouring.webp",
-  "/images/services/prp-rejuvenation.jpeg",
-  "/images/services/medical-weight-loss.jpeg",
+  "/images/aesthetics/microneedling-treatment-signature-injectables.webp",
+  "/images/services/weight-loss-couple.jpg",
 ];
 
 const SHOWCASE_LABELS = [

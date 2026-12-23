@@ -78,6 +78,7 @@ export default function ProviderSnippetSection() {
                 alt="Sanaz Salmani, Clinic Director at Revival Health & Wellness"
                 fill
                 sizes="(max-width: 1024px) 90vw, 420px"
+                quality={90}
                 className="object-cover object-bottom"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-revival-dark/60 via-transparent to-transparent" />

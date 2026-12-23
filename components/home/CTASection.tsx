@@ -21,10 +21,11 @@ export default function CTASection() {
     <section className="relative overflow-hidden bg-revival-dark py-14 lg:py-32">
       {/* Background image */}
       <Image
-        src="/images/hero/hero-2.png"
-        alt="Portrait with gold body paint behind the homepage consultation form"
+        src="/images/services/skincare-neck-chin.jpg"
+        alt="Close-up skincare portrait behind the homepage consultation form"
         fill
         sizes="100vw"
+        quality={90}
         className="object-cover"
       />
       {/* Readability overlays */}
