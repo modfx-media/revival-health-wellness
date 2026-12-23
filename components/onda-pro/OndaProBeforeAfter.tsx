@@ -30,6 +30,7 @@ export default function OndaProBeforeAfter() {
               height={1467}
               quality={100}
               unoptimized
+              priority
               sizes="(min-width: 1024px) 1024px, 100vw"
               className="h-auto w-full rounded-[1.25rem]"
             />

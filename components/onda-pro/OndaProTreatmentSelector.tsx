@@ -7,17 +7,17 @@ import {
 } from "@/components/onda-pro/content";
 
 const FRONT_HOTSPOTS: Record<string, { x: number; y: number }> = {
-  submental: { x: 140, y: 78 },
-  arms: { x: 78, y: 168 },
-  abdomen: { x: 140, y: 214 },
-  flanks: { x: 176, y: 214 },
-  thighs: { x: 124, y: 318 },
+  submental: { x: 140, y: 84 },
+  arms: { x: 68, y: 198 },
+  abdomen: { x: 140, y: 236 },
+  flanks: { x: 176, y: 228 },
+  thighs: { x: 122, y: 368 },
 };
 
 const BACK_HOTSPOTS: Record<string, { x: number; y: number }> = {
-  braline: { x: 140, y: 168 },
-  buttocks: { x: 140, y: 268 },
-  "posterior-thighs": { x: 124, y: 338 },
+  braline: { x: 140, y: 176 },
+  buttocks: { x: 140, y: 286 },
+  "posterior-thighs": { x: 122, y: 368 },
 };
 
 function BodySilhouette({ view }: { view: TreatmentView }) {
