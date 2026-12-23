@@ -51,7 +51,7 @@ export default async function Home() {
       />
       <MarqueeStrip />
       <ServicesGrid />
-      <PhilosophySection />
+      <PhilosophySection reviewCount={meta.reviewCount} />
       <ApproachSection />
       <SignatureSection />
       <BodyTransformSection />

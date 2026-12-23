@@ -292,7 +292,7 @@ export const TESTIMONIALS: Testimonial[] = [
 
 export const REVIEWS = {
   rating: 5,
-  count: 500,
+  count: 357,
   badge: "EXCELLENT",
   url: "https://www.google.com/search?sca_esv=fd7ebb06f35fc00e&sxsrf=APpeQnuL-I_-lBw1ge665VuPAnqGXvzTdQ:1784906840638&si=APenkKm7iecQ4G6P-TsbSMFKIQtv3EFIqRAFw-i8uEbk55Z-_-AnkztBfFgLHMd7rveTZWuMtGChJuI9gkIqQFSc8ELwW2NYYzhkA_c9FMEfHSGUuw_KAl-Q0YG-S8A5OK6Fq67AmeBwzVyNG2mY9TjsUicrNGef5w%3D%3D&q=Revival+Aesthetics+Reviews&sa=X&ved=2ahUKEwi7yMWR0OuVAxVCKvsDHaOMGXUQ0bkNegQIMxAH",
 };
@@ -387,7 +387,7 @@ export const PHILOSOPHY = {
   after: "/images/home/84-after.webp",
   stats: [
     { value: "5★", label: "Average rating" },
-    { value: "500+", label: "Five-star reviews" },
+    { value: "357+", label: "Five-star reviews" },
     { value: "30+", label: "Treatments offered" },
     { value: "2", label: "Las Vegas locations" },
   ],

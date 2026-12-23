@@ -40,18 +40,18 @@ const HIGHLIGHTS = [
   {
     icon: MapPin,
     title: "Two Vegas locations",
-    text: "Southwest & Northwest — full menu at both clinics.",
+    text: "Henderson / Southwest and Summerlin / Northwest, with the full menu at both clinics.",
   },
 ];
 
 const LOCATIONS = [
   {
-    name: "Southwest",
+    name: "Henderson / Southwest",
     address: "7220 S. Cimarron Rd, Suite 140, Las Vegas, NV 89113",
   },
   {
-    name: "Northwest",
-    address: "2585 Box Canyon Dr, Suite 150, Las Vegas, NV 89117",
+    name: "Summerlin / Northwest",
+    address: "2585 Box Canyon Dr, Suite 150, Las Vegas, NV 89128",
   },
 ];
 

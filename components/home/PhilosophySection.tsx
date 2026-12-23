@@ -9,7 +9,16 @@ import { PHILOSOPHY } from "@/lib/content/home";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-export default function PhilosophySection() {
+export default function PhilosophySection({
+  reviewCount,
+}: {
+  reviewCount?: number;
+}) {
+  const stats = PHILOSOPHY.stats.map((stat) =>
+    stat.label === "Five-star reviews" && typeof reviewCount === "number"
+      ? { ...stat, value: `${reviewCount}+` }
+      : stat,
+  );
   const [pos, setPos] = useState(50);
   const containerRef = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
@@ -160,7 +169,7 @@ export default function PhilosophySection() {
           transition={{ duration: 0.8, ease: EASE }}
           className="mt-16 grid grid-cols-2 gap-8 border-t border-white/10 pt-12 lg:grid-cols-4"
         >
-          {PHILOSOPHY.stats.map((stat) => (
+          {stats.map((stat) => (
             <div key={stat.label} className="text-center">
               <p className="font-heading text-3xl font-medium text-white lg:text-4xl">
                 {stat.value}
