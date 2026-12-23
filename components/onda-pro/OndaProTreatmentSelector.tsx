@@ -1,59 +1,35 @@
 "use client";
 
 import { useMemo, useState, type KeyboardEvent } from "react";
+import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import {
   TREATMENT_AREAS,
   type TreatmentView,
 } from "@/components/onda-pro/content";
+import { GoldItalic, OndaEyebrow, OndaHeading } from "@/components/onda-pro/editorial";
+import OndaProBodySilhouette from "@/components/onda-pro/OndaProBodySilhouette";
+import { ZENOTI } from "@/lib/content/home";
 
-const FRONT_HOTSPOTS: Record<string, { x: number; y: number }> = {
-  submental: { x: 140, y: 84 },
-  arms: { x: 68, y: 198 },
-  abdomen: { x: 140, y: 236 },
-  flanks: { x: 176, y: 228 },
-  thighs: { x: 122, y: 368 },
+const FRONT_HOTSPOTS: Record<
+  string,
+  { x: number; y: number; labelSide: "left" | "right" }
+> = {
+  submental: { x: 50, y: 16.8, labelSide: "right" },
+  arms: { x: 28.6, y: 30.4, labelSide: "left" },
+  abdomen: { x: 50, y: 43.8, labelSide: "right" },
+  flanks: { x: 63.4, y: 41.0, labelSide: "right" },
+  thighs: { x: 43.2, y: 58.6, labelSide: "left" },
 };
 
-const BACK_HOTSPOTS: Record<string, { x: number; y: number }> = {
-  braline: { x: 140, y: 176 },
-  buttocks: { x: 140, y: 286 },
-  "posterior-thighs": { x: 122, y: 368 },
+const BACK_HOTSPOTS: Record<
+  string,
+  { x: number; y: number; labelSide: "left" | "right" }
+> = {
+  braline: { x: 50, y: 31.2, labelSide: "right" },
+  buttocks: { x: 50, y: 48.8, labelSide: "right" },
+  "posterior-thighs": { x: 43.4, y: 58.4, labelSide: "left" },
 };
-
-function BodySilhouette({ view }: { view: TreatmentView }) {
-  return (
-    <svg
-      viewBox="0 0 280 520"
-      className="h-auto w-full max-w-[280px]"
-      aria-hidden
-    >
-      <defs>
-        <linearGradient id="onda-body-fill" x1="0" x2="1" y1="0" y2="1">
-          <stop offset="0%" stopColor="#1e1e1e" />
-          <stop offset="100%" stopColor="#0f0f0f" />
-        </linearGradient>
-      </defs>
-      <ellipse cx="140" cy="46" rx="28" ry="32" fill="url(#onda-body-fill)" stroke="#c9a96e" strokeWidth="1.4" />
-      <path
-        d="M112 78 C108 92 104 104 96 118 C78 128 62 150 58 186 C54 214 62 228 74 236 L86 232 C90 268 92 292 90 328 C88 368 86 404 92 456 C96 486 108 500 122 504 L132 500 C134 456 136 412 138 372 L142 372 C144 412 146 456 148 500 L158 504 C172 500 184 486 188 456 C194 404 192 368 190 328 C188 292 190 268 194 232 L206 236 C218 228 226 214 222 186 C218 150 202 128 184 118 C176 104 172 92 168 78 Z"
-        fill="url(#onda-body-fill)"
-        stroke="#c9a96e"
-        strokeWidth="1.4"
-      />
-      {view === "front" ? (
-        <>
-          <path d="M140 92 L140 250" stroke="#c9a96e" strokeOpacity="0.28" />
-          <path d="M118 168 Q140 180 162 168" stroke="#c9a96e" strokeOpacity="0.28" fill="none" />
-        </>
-      ) : (
-        <>
-          <path d="M140 92 L140 250" stroke="#c9a96e" strokeOpacity="0.28" />
-          <path d="M112 168 Q140 156 168 168" stroke="#c9a96e" strokeOpacity="0.28" fill="none" />
-        </>
-      )}
-    </svg>
-  );
-}
 
 export default function OndaProTreatmentSelector() {
   const [view, setView] = useState<TreatmentView>("front");
@@ -65,6 +41,7 @@ export default function OndaProTreatmentSelector() {
     [areas, selectedId],
   );
 
+  const selectedIndex = areas.findIndex((area) => area.id === selected.id);
   const hotspots = view === "front" ? FRONT_HOTSPOTS : BACK_HOTSPOTS;
 
   const switchView = (next: TreatmentView) => {
@@ -92,97 +69,149 @@ export default function OndaProTreatmentSelector() {
   return (
     <section
       id="treatment-areas"
-      className="relative overflow-hidden bg-revival-warm-white py-16 sm:py-20 lg:py-28"
+      className="relative overflow-clip bg-revival-cream py-14 sm:py-20 lg:py-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <span
+          aria-hidden
+          className="absolute -left-24 top-8 h-[26rem] w-[26rem] rounded-full bg-revival-gold/15 blur-[140px]"
+        />
+        <span
+          aria-hidden
+          className="absolute -right-20 bottom-10 h-[22rem] w-[22rem] rounded-full bg-revival-gold/10 blur-[140px]"
+        />
+      </div>
+
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-tagline text-[0.68rem] text-revival-gold">
-            Treatment areas
-          </p>
-          <h2 className="mt-4 font-heading text-3xl leading-[1.12] text-revival-dark sm:text-4xl lg:text-[2.85rem]">
-            Explore the areas your provider may evaluate
-          </h2>
-          <p className="mt-5 text-base font-light leading-relaxed text-revival-charcoal/75 sm:text-lg">
+          <div className="mb-6">
+            <OndaEyebrow>Treatment areas</OndaEyebrow>
+          </div>
+          <OndaHeading className="text-center">
+            Explore the areas your provider may{" "}
+            <GoldItalic>evaluate</GoldItalic>
+          </OndaHeading>
+          <p className="mx-auto mt-6 max-w-2xl text-base font-light leading-relaxed text-revival-charcoal/80 sm:text-lg">
             Use the front and back views to review commonly discussed zones.
             Inclusion on this diagram is not a promise that every area is
             appropriate for every patient.
           </p>
         </div>
 
-        <div className="mt-10 flex justify-center">
-          <div
-            role="tablist"
-            aria-label="Body view"
-            className="inline-flex rounded-full border border-revival-gold/25 bg-white p-1 shadow-sm"
-          >
-            {(["front", "back"] as const).map((option) => {
-              const selectedView = view === option;
-              return (
-                <button
-                  key={option}
-                  type="button"
-                  role="tab"
-                  id={`onda-view-${option}`}
-                  aria-selected={selectedView}
-                  aria-controls="onda-treatment-panel"
-                  tabIndex={selectedView ? 0 : -1}
-                  onClick={() => switchView(option)}
-                  onKeyDown={(event) => {
-                    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
-                      event.preventDefault();
-                      switchView(option === "front" ? "back" : "front");
-                    }
-                  }}
-                  className={`rounded-full px-6 py-2.5 text-sm capitalize transition-colors ${
-                    selectedView
-                      ? "bg-revival-dark text-revival-gold"
-                      : "text-revival-charcoal/70 hover:text-revival-dark"
-                  }`}
-                >
-                  {option} view
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
         <div
           id="onda-treatment-panel"
           role="tabpanel"
           aria-labelledby={`onda-view-${view}`}
-          className="mt-12 grid items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]"
+          className="mt-12 grid items-stretch gap-8 lg:grid-cols-[minmax(340px,420px)_minmax(0,1fr)] lg:gap-10"
         >
-          <div className="relative mx-auto flex w-full max-w-sm justify-center rounded-[2rem] border border-revival-gold/20 bg-revival-dark px-6 py-8 shadow-[0_30px_80px_-40px_rgba(15,15,15,0.7)]">
-            <div className="relative w-full max-w-[280px]">
-              <BodySilhouette view={view} />
-              {areas.map((area) => {
-                const point = hotspots[area.id];
-                const active = selected.id === area.id;
-                return (
-                  <button
-                    key={area.id}
-                    type="button"
-                    aria-label={area.label}
-                    aria-pressed={active}
-                    onClick={() => setSelectedId(area.id)}
-                    className={`absolute h-8 w-8 -translate-x-1/2 -translate-y-1/2 rounded-full border transition-all ${
-                      active
-                        ? "border-revival-gold bg-revival-gold shadow-[0_0_0_6px_rgba(201,169,110,0.22)]"
-                        : "border-revival-gold/70 bg-revival-dark/80 hover:bg-revival-gold/40"
-                    }`}
-                    style={{
-                      left: `${(point.x / 280) * 100}%`,
-                      top: `${(point.y / 520) * 100}%`,
-                    }}
-                  >
-                    <span className="sr-only">{area.label}</span>
-                  </button>
-                );
-              })}
+          <div className="relative mx-auto flex w-full max-w-[420px] flex-col overflow-hidden rounded-[1.75rem] border border-revival-gold/30 bg-revival-dark shadow-[0_30px_70px_-20px_rgba(0,0,0,0.35)] lg:max-w-none">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_28%,rgba(201,169,110,0.24),transparent_58%)]"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-3 rounded-[1.4rem] border border-revival-gold/15"
+            />
+
+            <div className="relative z-10 flex justify-center px-4 pb-1 pt-6 sm:px-6">
+              <div
+                role="tablist"
+                aria-label="Body view"
+                className="inline-flex rounded-full border border-revival-gold/30 bg-white/[0.06] p-1 backdrop-blur"
+              >
+                {(["front", "back"] as const).map((option) => {
+                  const selectedView = view === option;
+                  return (
+                    <button
+                      key={option}
+                      type="button"
+                      role="tab"
+                      id={`onda-view-${option}`}
+                      aria-selected={selectedView}
+                      aria-controls="onda-treatment-panel"
+                      tabIndex={selectedView ? 0 : -1}
+                      onClick={() => switchView(option)}
+                      onKeyDown={(event) => {
+                        if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+                          event.preventDefault();
+                          switchView(option === "front" ? "back" : "front");
+                        }
+                      }}
+                      className={`rounded-full px-5 py-2 text-sm capitalize transition-colors ${
+                        selectedView
+                          ? "bg-revival-gold text-revival-dark"
+                          : "text-revival-cream/70 hover:text-revival-gold"
+                      }`}
+                    >
+                      {option === "front" ? "Front View" : "Back View"}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="relative mx-auto flex w-full flex-1 items-center justify-center px-5 pb-7 pt-2 sm:px-7">
+              <div className="relative w-full max-w-[250px]">
+                <OndaProBodySilhouette view={view} />
+                {areas.map((area, index) => {
+                  const point = hotspots[area.id];
+                  const active = selected.id === area.id;
+                  return (
+                    <button
+                      key={area.id}
+                      type="button"
+                      aria-label={area.label}
+                      aria-pressed={active}
+                      onClick={() => setSelectedId(area.id)}
+                      className="absolute z-10 -translate-x-1/2 -translate-y-1/2"
+                      style={{
+                        left: `${point.x}%`,
+                        top: `${point.y}%`,
+                      }}
+                    >
+                      <span
+                        className={`pointer-events-none absolute top-1/2 z-20 -translate-y-1/2 whitespace-nowrap rounded-full px-2.5 py-1 text-[10px] font-semibold shadow-lg backdrop-blur transition-all ${
+                          point.labelSide === "left"
+                            ? "right-[calc(100%+8px)]"
+                            : "left-[calc(100%+8px)]"
+                        } ${
+                          active
+                            ? "bg-revival-gold text-revival-dark opacity-100"
+                            : "bg-white/95 text-revival-dark opacity-0"
+                        }`}
+                      >
+                        {area.label}
+                      </span>
+                      <span className="relative flex h-7 w-7 items-center justify-center">
+                        <motion.span
+                          className="absolute inset-0 rounded-full bg-revival-gold/55 motion-reduce:hidden"
+                          animate={{ scale: [1, 1.9, 1], opacity: [0.7, 0, 0.7] }}
+                          transition={{
+                            duration: 2.1,
+                            repeat: Infinity,
+                            ease: "easeOut",
+                            delay: index * 0.28,
+                          }}
+                        />
+                        <span
+                          className={`relative rounded-full border-2 border-white shadow-[0_0_14px_3px_rgba(201,169,110,0.8)] transition-all duration-300 ${
+                            active
+                              ? "h-5 w-5 bg-revival-gold"
+                              : "h-3.5 w-3.5 bg-revival-gold"
+                          }`}
+                        >
+                          <span className="absolute inset-[3px] rounded-full bg-white/90" />
+                        </span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
 
-          <div>
+          <div className="flex h-full flex-col">
             <div
               role="listbox"
               aria-label={`${view} treatment areas`}
@@ -198,32 +227,74 @@ export default function OndaProTreatmentSelector() {
                     aria-selected={active}
                     onClick={() => setSelectedId(area.id)}
                     onKeyDown={onAreaKeyDown}
-                    className={`rounded-2xl border px-5 py-4 text-left transition-all ${
+                    className={`rounded-full border px-5 py-3.5 text-left transition-all duration-300 ${
                       active
-                        ? "border-revival-gold bg-revival-dark text-white shadow-lg"
-                        : "border-revival-gold/15 bg-white text-revival-dark hover:border-revival-gold/40"
+                        ? "border-revival-gold bg-revival-dark text-revival-gold shadow-[0_12px_30px_-16px_rgba(15,15,15,0.55)]"
+                        : "border-revival-gold/20 bg-white text-revival-dark hover:border-revival-gold/50"
                     }`}
                   >
-                    <span className="font-heading text-lg">{area.label}</span>
+                    <span className="font-heading text-base sm:text-lg">
+                      {area.label}
+                    </span>
                   </button>
                 );
               })}
             </div>
 
-            <div className="mt-6 rounded-[1.6rem] border border-revival-gold/20 bg-white p-6 sm:p-8">
-              <p className="text-tagline text-[0.62rem] text-revival-gold">
-                Selected area
-              </p>
-              <h3 className="mt-3 font-heading text-2xl text-revival-dark">
+            <div className="mt-6 flex flex-1 flex-col rounded-[1.75rem] border border-revival-gold/15 bg-white p-7 shadow-sm sm:p-8">
+              <div className="flex items-start justify-between gap-4">
+                <p className="text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-revival-gold">
+                  Selected area
+                </p>
+                <span
+                  aria-hidden
+                  className="font-heading text-3xl italic leading-none text-revival-gold/50"
+                >
+                  {String(selectedIndex + 1).padStart(2, "0")}
+                </span>
+              </div>
+              <h3 className="mt-3 font-heading text-2xl text-revival-dark sm:text-3xl">
                 {selected.label}
               </h3>
-              <p className="mt-4 text-sm font-light leading-relaxed text-revival-charcoal/78 sm:text-base">
+              <p className="mt-4 text-sm font-light leading-relaxed text-revival-charcoal/80 sm:text-base sm:leading-[1.75]">
                 {selected.summary}
               </p>
               <p className="mt-4 text-sm font-light leading-relaxed text-revival-charcoal/65">
                 Providers select handpieces and parameters based on individual
                 anatomy, clinical suitability, and applicable U.S. labeling.
               </p>
+              <ul className="mt-6 space-y-3">
+                {[
+                  "Contour and tissue quality in this zone",
+                  "Skin quality and cellulite appearance",
+                  "Handpiece fit under U.S. labeling",
+                ].map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-3 text-sm font-light leading-relaxed text-revival-charcoal/80"
+                  >
+                    <span
+                      aria-hidden
+                      className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-revival-gold"
+                    />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-auto flex flex-col gap-4 pt-8 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-revival-gold/80">
+                  {view} view
+                </p>
+                <a
+                  href={ZENOTI}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-revival-gold px-5 py-2.5 text-sm font-medium text-revival-dark transition-transform duration-200 hover:scale-[1.03] hover:bg-revival-gold-light"
+                >
+                  Discuss this area
+                  <ArrowRight className="h-4 w-4" />
+                </a>
+              </div>
             </div>
           </div>
         </div>

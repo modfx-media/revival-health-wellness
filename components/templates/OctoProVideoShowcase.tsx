@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Pause, Play } from "lucide-react";
+import { GoldItalic, OndaEyebrow, OndaHeading } from "@/components/onda-pro/editorial";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -104,16 +105,12 @@ export function OctoProVideoShowcase() {
 
       <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <div className="mb-6 flex items-center justify-center gap-3">
-            <span className="h-px w-8 bg-gradient-to-r from-transparent via-revival-gold to-revival-gold/60" />
-            <span className="text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-revival-gold">
-              See it in action
-            </span>
-            <span className="h-px w-8 bg-gradient-to-l from-transparent via-revival-gold to-revival-gold/60" />
+          <div className="mb-6">
+            <OndaEyebrow tone="dark">See it in action</OndaEyebrow>
           </div>
-          <h2 className="font-heading text-3xl leading-[1.1] tracking-[-0.015em] text-white sm:text-4xl lg:text-[2.75rem]">
-            Watch ONDA Pro in action
-          </h2>
+          <OndaHeading tone="dark" className="text-center">
+            Watch ONDA Pro <GoldItalic>in action</GoldItalic>
+          </OndaHeading>
           <p className="mx-auto mt-6 max-w-2xl text-base font-light leading-relaxed text-revival-cream/75 sm:text-lg">
             A closer look at the ONDA Pro device and what a real
             treatment session looks like at Revival.
