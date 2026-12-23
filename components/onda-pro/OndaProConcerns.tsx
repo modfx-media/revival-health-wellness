@@ -1,4 +1,11 @@
+"use client";
+
 import Image from "next/image";
+import { motion } from "framer-motion";
+import { Sparkles } from "lucide-react";
+import { GoldItalic, OndaEyebrow, OndaHeading } from "@/components/onda-pro/editorial";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 const CONCERNS = [
   {
@@ -26,16 +33,31 @@ const CONCERNS = [
 
 export default function OndaProConcerns() {
   return (
-    <section id="concerns" className="relative overflow-hidden bg-revival-cream py-16 sm:py-20 lg:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section
+      id="concerns"
+      className="relative overflow-clip bg-revival-warm-white py-14 sm:py-20 lg:py-28"
+    >
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <span
+          aria-hidden
+          className="absolute -left-24 top-10 h-[26rem] w-[26rem] rounded-full bg-revival-gold/15 blur-[140px]"
+        />
+        <span
+          aria-hidden
+          className="absolute -right-24 bottom-8 h-[22rem] w-[22rem] rounded-full bg-revival-gold/10 blur-[140px]"
+        />
+      </div>
+
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-tagline text-[0.68rem] text-revival-gold">
-            Primary concerns
-          </p>
-          <h2 className="mt-4 font-heading text-3xl leading-[1.12] text-revival-dark sm:text-4xl lg:text-[2.85rem]">
-            Three conversations we hear most often
-          </h2>
-          <p className="mt-5 text-base font-light leading-relaxed text-revival-charcoal/75 sm:text-lg">
+          <div className="mb-6">
+            <OndaEyebrow>Primary concerns</OndaEyebrow>
+          </div>
+          <OndaHeading className="text-center">
+            Three conversations we hear{" "}
+            <GoldItalic>most often</GoldItalic>
+          </OndaHeading>
+          <p className="mx-auto mt-6 max-w-2xl text-base font-light leading-relaxed text-revival-charcoal/80 sm:text-lg">
             Patients come to Revival for body sculpting in Summerlin and across
             Las Vegas with different histories. The plan is always individual.
             U.S. intended uses for ONDA Pro are therapeutic tissue heating and
@@ -43,12 +65,20 @@ export default function OndaProConcerns() {
           </p>
         </div>
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-3">
-          {CONCERNS.map((item) => (
-            <article
+        <div className="mt-16 grid gap-6 lg:grid-cols-3 lg:gap-7">
+          {CONCERNS.map((item, index) => (
+            <motion.article
               key={item.title}
-              className="group overflow-hidden rounded-[1.85rem] border border-revival-gold/15 bg-white shadow-[0_24px_70px_-40px_rgba(15,15,15,0.45)]"
+              initial={{ opacity: 0, y: 32 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.7, delay: index * 0.06, ease: EASE }}
+              className="group relative overflow-hidden rounded-[1.75rem] border border-revival-gold/15 bg-white shadow-sm transition-all duration-500 hover:-translate-y-1.5 hover:border-revival-gold/40 hover:shadow-[0_30px_80px_-30px_rgba(15,15,15,0.35)]"
             >
+              <span
+                aria-hidden
+                className="absolute inset-x-8 top-0 z-10 h-px origin-left scale-x-0 bg-gradient-to-r from-revival-gold via-revival-gold/70 to-transparent transition-transform duration-500 group-hover:scale-x-100"
+              />
               <div className="relative h-56 overflow-hidden bg-revival-dark">
                 <Image
                   src={item.image}
@@ -57,20 +87,28 @@ export default function OndaProConcerns() {
                   sizes="(min-width: 1024px) 30vw, 100vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/55 to-transparent" />
-                <span className="absolute left-5 top-5 font-heading text-2xl italic text-revival-gold">
-                  {item.eyebrow}
-                </span>
+                <div className="absolute inset-0 bg-gradient-to-t from-revival-dark/55 to-transparent" />
               </div>
-              <div className="p-7">
-                <h3 className="font-heading text-2xl text-revival-dark">
+              <div className="p-8">
+                <div className="flex items-start justify-between gap-4">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-revival-dark text-revival-gold">
+                    <Sparkles className="h-5 w-5" />
+                  </span>
+                  <span
+                    aria-hidden
+                    className="font-heading text-3xl italic leading-none text-revival-gold/50 sm:text-4xl"
+                  >
+                    {item.eyebrow}
+                  </span>
+                </div>
+                <h3 className="mt-6 font-heading text-xl leading-tight text-revival-dark sm:text-2xl">
                   {item.title}
                 </h3>
-                <p className="mt-4 text-sm font-light leading-relaxed text-revival-charcoal/78 sm:text-[0.95rem]">
+                <p className="mt-3 text-[0.95rem] font-light leading-relaxed text-revival-charcoal/75">
                   {item.body}
                 </p>
               </div>
-            </article>
+            </motion.article>
           ))}
         </div>
       </div>
