@@ -43,6 +43,7 @@ export default function SignatureSection() {
                 alt={`${SIGNATURE.title} ${SIGNATURE.titleAccent}`}
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
+                quality={90}
                 className="object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-revival-dark/40 via-transparent to-transparent" />

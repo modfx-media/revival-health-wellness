@@ -82,6 +82,7 @@ export default function PricingSection() {
                   alt={c.title}
                   fill
                   sizes="(max-width: 1024px) 40vw, 25vw"
+                  quality={90}
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent to-revival-dark/60" />

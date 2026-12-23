@@ -69,9 +69,9 @@ export default function ApproachSection() {
               src={APPROACH.images[0]}
               alt="Personalized care at Revival Health and Wellness"
               fill
-              sizes="(max-width: 1024px) 90vw, 600px"
+              sizes="(max-width: 1024px) 92vw, 620px"
               quality={100}
-              className="object-contain"
+              className="object-cover object-top"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-revival-gold/15 to-transparent mix-blend-soft-light" />
           </motion.div>

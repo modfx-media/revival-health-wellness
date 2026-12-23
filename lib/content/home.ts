@@ -43,7 +43,7 @@ export const SERVICES: Service[] = [
   {
     name: "Medical Weight Loss",
     href: "/weight-loss/",
-    image: "/images/services/medical-weight-loss-hero.jpg",
+    image: "/images/services/weight-loss-couple.jpg",
     blurb:
       "A scientific, personalized plan built around your body, GLP-1, phentermine, and vitamin injections with ongoing medical support.",
   },
@@ -64,7 +64,7 @@ export const SERVICES: Service[] = [
   {
     name: "Aesthetics",
     href: "/aesthetics/",
-    image: "/images/services/sexual-wellness.png",
+    image: "/images/services/skincare-neck-chin.jpg",
     blurb:
       "Botox, dermal fillers, microneedling, PDO threads, and PRP, natural, beautiful, confidence-restoring results.",
   },
