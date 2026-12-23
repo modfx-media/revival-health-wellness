@@ -28,7 +28,7 @@ const item = {
 
 export default function HeroSection({
   reviewRating = 5,
-  reviewCount = 500,
+  reviewCount = 357,
   reviewsUrl,
 }: {
   reviewRating?: number;

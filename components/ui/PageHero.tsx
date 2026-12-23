@@ -11,6 +11,7 @@ import {
 } from "framer-motion";
 import { ArrowRight, Sparkles, Star, MapPin, ChevronDown } from "lucide-react";
 import { ZENOTI, HERO } from "@/lib/content/home";
+import { googleReviewsMeta } from "@/lib/reviews";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -296,7 +297,7 @@ export default function PageHero({
                   ))}
                 </span>
                 <span className="text-sm font-light text-revival-cream/80">
-                  Rated 5 star by 500+
+                  Rated 5 star by {googleReviewsMeta.reviewCount}+
                 </span>
               </div>
               <span className="inline-flex items-center gap-2 text-sm font-light text-revival-cream/80">
