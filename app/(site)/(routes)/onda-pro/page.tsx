@@ -28,7 +28,7 @@ export async function generateMetadata() {
     title: META_TITLE,
     description: DESCRIPTION,
     path: PATH,
-    images: ["/images/onda-pro/aura-before-after.png"],
+    images: ["/images/octopro-onda/octopro-machine.webp"],
   });
   return cmsPageMetadata(fallback);
 }
