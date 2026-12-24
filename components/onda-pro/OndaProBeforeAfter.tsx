@@ -1,6 +1,23 @@
 import Image from "next/image";
 import { GoldItalic, OndaEyebrow, OndaHeading } from "@/components/onda-pro/editorial";
 
+const AURA_VIEWS = [
+  {
+    label: "Three-Quarter View",
+    src: "/images/onda-pro/aura-before-after.png",
+    alt: "Aura 3D three-quarter before and after facial imaging. Before Treatment 07/06/2026. After Treatment 11/02/2026.",
+    width: 1280,
+    height: 720,
+  },
+  {
+    label: "Side Profile",
+    src: "/images/onda-pro/aura-profile-before-after.png",
+    alt: "Aura 3D side-profile before and after facial imaging. Before Treatment 07/06/2026. After Treatment 11/02/2026.",
+    width: 1260,
+    height: 918,
+  },
+] as const;
+
 export default function OndaProBeforeAfter() {
   return (
     <section
@@ -27,30 +44,39 @@ export default function OndaProBeforeAfter() {
             <GoldItalic>Aura 3D</GoldItalic> progress, documented with dates
           </OndaHeading>
           <p className="mx-auto mt-6 max-w-2xl text-base font-light leading-relaxed text-revival-charcoal/80 sm:text-lg">
-            This facial comparison was captured with Aura 3D imaging. The first
-            scan is dated 07/06/2026 at 11:56 AM. The follow-up scan is dated
-            11/02/2026 at 12:29 PM. Individual results may vary.
+            These facial comparisons were captured with Aura 3D imaging in a
+            three-quarter view and a side profile. The first scan is dated
+            07/06/2026. The follow-up scan is dated 11/02/2026. Individual
+            results may vary.
           </p>
         </div>
 
-        <figure className="mx-auto mt-12 max-w-5xl">
-          <div className="overflow-hidden rounded-[1.75rem] border border-revival-gold/20 bg-revival-warm-white">
-            <Image
-              src="/images/onda-pro/aura-before-after.png"
-              alt="Aura 3D before and after facial imaging. Before Treatment 07/06/2026, 11:56 AM. After Treatment 11/02/2026, 12:29 PM."
-              width={1280}
-              height={720}
-              quality={100}
-              unoptimized
-              sizes="(min-width: 1024px) 1024px, 100vw"
-              className="h-auto w-full"
-            />
-          </div>
-          <figcaption className="mt-5 text-center text-sm font-light text-revival-charcoal/70">
-            Before Treatment 07/06/2026, 11:56 AM. After Treatment 11/02/2026,
-            12:29 PM. Aura 3D scan. Individual results may vary.
-          </figcaption>
-        </figure>
+        <div className="mx-auto mt-12 grid max-w-6xl gap-8 lg:grid-cols-2">
+          {AURA_VIEWS.map((view) => (
+            <figure key={view.src} className="flex flex-col">
+              <p className="mb-4 text-center text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-revival-gold">
+                {view.label}
+              </p>
+              <div className="overflow-hidden rounded-[1.75rem] border border-revival-gold/20 bg-[#F6F0E6] shadow-sm">
+                <Image
+                  src={view.src}
+                  alt={view.alt}
+                  width={view.width}
+                  height={view.height}
+                  quality={100}
+                  unoptimized
+                  sizes="(min-width: 1024px) 560px, 100vw"
+                  className="h-auto w-full"
+                />
+              </div>
+            </figure>
+          ))}
+        </div>
+
+        <p className="mx-auto mt-6 max-w-3xl text-center text-sm font-light text-revival-charcoal/70">
+          Before Treatment 07/06/2026 · After Treatment 11/02/2026 · Aura 3D
+          scan. Individual results may vary.
+        </p>
 
         <div className="mx-auto mt-12 grid max-w-5xl gap-6 md:grid-cols-3">
           {[

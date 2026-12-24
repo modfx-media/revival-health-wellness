@@ -11,7 +11,7 @@ const CONCERNS = [
   {
     eyebrow: "01",
     title: "After weight loss",
-    body: "Body contouring after weight loss often starts with questions about remaining contour and cellulite appearance. A provider reviews tissue quality, goals, and whether ONDA Pro is clinically suitable under U.S. labeling.",
+    body: "Body contouring after weight loss often starts with questions about remaining contour and cellulite appearance. A provider reviews tissue quality, goals, and whether ONDA Pro is clinically suitable.",
     image: "/images/octopro-onda/octopro-4.jpeg",
     alt: "Consultation setting for body contouring after weight loss",
   },
@@ -60,8 +60,6 @@ export default function OndaProConcerns() {
           <p className="mx-auto mt-6 max-w-2xl text-base font-light leading-relaxed text-revival-charcoal/80 sm:text-lg">
             Patients come to Revival for body sculpting in Summerlin and across
             Las Vegas with different histories. The plan is always individual.
-            U.S. intended uses for ONDA Pro are therapeutic tissue heating and
-            temporary improvement in the appearance of cellulite.
           </p>
         </div>
 

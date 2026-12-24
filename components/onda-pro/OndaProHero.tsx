@@ -26,7 +26,7 @@ export default function OndaProHero() {
           and Summerlin
         </>
       }
-      description="Revival Health and Wellness offers personalized ONDA Pro Las Vegas consultations for patients exploring non-surgical body contouring and cellulite treatment. Care is planned around your anatomy, your goals, and applicable U.S. labeling."
+      description="Revival Health and Wellness offers personalized ONDA Pro Las Vegas consultations for patients exploring non-surgical body contouring and cellulite treatment. Care is planned around your anatomy and your goals."
       gallery={[
         "/images/octopro-onda/octopro-onda-1.webp",
         "/images/octopro-onda/octopro-machine.webp",
