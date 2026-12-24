@@ -7,7 +7,7 @@ export const ONDA_FAQS = [
   {
     question: "What are the U.S. intended uses of ONDA Pro?",
     answer:
-      "U.S. labeling describes ONDA Pro for therapeutic tissue heating and temporary improvement in the appearance of cellulite. Localized fat reduction and skin laxity are not presented here as FDA-cleared indications. During a complimentary consultation, the medical team reviews whether ONDA Pro is appropriate for your goals.",
+      "U.S. labeling describes ONDA Pro for therapeutic tissue heating and temporary improvement in the appearance of cellulite. Localized fat reduction and skin laxity are not presented here as FDA-cleared indications. During a consultation with a $50 booking deposit, the medical team reviews whether ONDA Pro is appropriate for your goals.",
   },
   {
     question: "Who is a candidate for ONDA Pro in Las Vegas?",
@@ -17,7 +17,7 @@ export const ONDA_FAQS = [
   {
     question: "How is ONDA Pro pricing determined?",
     answer:
-      "Pricing is customized to the treatment area, your anatomy, and your goals. There is no single published package that fits every patient. During your complimentary consultation, the medical team recommends a treatment series and reviews investment and package options with you.",
+      "Pricing is customized to the treatment area, your anatomy, and your goals. There is no single published package that fits every patient. During your consultation, which has a $50 booking deposit, the medical team recommends a treatment series and reviews investment and package options with you.",
   },
   {
     question: "How many sessions will I need?",
@@ -57,7 +57,7 @@ export const ONDA_FAQS = [
   {
     question: "What should I expect at the consultation?",
     answer:
-      "During your complimentary consultation, the medical team reviews your goals, health history, and the areas you want to discuss. They explain U.S. intended uses, expected sensations, and whether ONDA Pro, another treatment, or a combination is appropriate. Investment and package options are reviewed at that visit.",
+      "During your consultation, which has a $50 booking deposit, the medical team reviews your goals, health history, and the areas you want to discuss. They explain U.S. intended uses, expected sensations, and whether ONDA Pro, another treatment, or a combination is appropriate. Investment and package options are reviewed at that visit.",
   },
 ] as const;
 
