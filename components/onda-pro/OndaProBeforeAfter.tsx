@@ -34,16 +34,16 @@ export default function OndaProBeforeAfter() {
         </div>
 
         <figure className="mx-auto mt-12 max-w-5xl">
-          <div className="overflow-hidden rounded-[1.75rem] border border-revival-gold/20 bg-white p-2 shadow-xl sm:p-3">
+          <div className="overflow-hidden rounded-[1.75rem] border border-revival-gold/20 bg-revival-warm-white">
             <Image
               src="/images/onda-pro/aura-before-after.png"
               alt="Aura 3D before and after facial imaging. Before Treatment 07/06/2026, 11:56 AM. After Treatment 11/02/2026, 12:29 PM."
-              width={2420}
-              height={1467}
+              width={1280}
+              height={720}
               quality={100}
               unoptimized
               sizes="(min-width: 1024px) 1024px, 100vw"
-              className="h-auto w-full rounded-[1.25rem]"
+              className="h-auto w-full"
             />
           </div>
           <figcaption className="mt-5 text-center text-sm font-light text-revival-charcoal/70">

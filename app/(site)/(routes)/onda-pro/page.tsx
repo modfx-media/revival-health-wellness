@@ -89,7 +89,7 @@ export default function OndaProPage() {
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:py-14 lg:px-8">
         <CTABanner
           title="Start with a personalized ONDA Pro consultation."
-          subtitle="Book a complimentary ONDA Pro consultation. Our medical team will assess your goals and design a personalized protocol."
+          subtitle="Book an ONDA Pro consultation with a $50 booking deposit. Our medical team will assess your goals and design a personalized protocol."
         />
       </div>
     </>
