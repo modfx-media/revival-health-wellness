@@ -1,8 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { GoldItalic, OndaEyebrow, OndaHeading } from "@/components/onda-pro/editorial";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -22,28 +21,7 @@ const PILLARS = [
   },
   {
     title: "Personal goals",
-    text: "The plan follows what you want to change, what is clinically suitable, and what applicable labeling allows.",
-  },
-] as const;
-
-const COMPLEMENTARY = [
-  {
-    href: "/emsculpt-neo/",
-    title: "Emsculpt NEO",
-    text: "Muscle strengthening and toning may be discussed alongside contour goals when a provider finds that combination appropriate.",
-    cta: "Explore Emsculpt NEO",
-  },
-  {
-    href: "/everesse-rf-skin-tightening-and-rejuvenation/",
-    title: "Everesse RF",
-    text: "Skin quality conversations sometimes include Everesse RF. Your provider decides whether layering is suitable.",
-    cta: "Explore Everesse RF",
-  },
-  {
-    href: "/weight-loss/",
-    title: "Medical weight loss",
-    text: "If weight change is still in progress, medical weight loss may be the first conversation, with contouring considered later.",
-    cta: "Explore weight loss",
+    text: "The plan follows what you want to change and what is clinically suitable for your anatomy and goals.",
   },
 ] as const;
 
@@ -114,52 +92,6 @@ export default function OndaProExperience() {
                 {pillar.text}
               </p>
             </motion.article>
-          ))}
-        </div>
-
-        <div className="mt-10 grid gap-6 lg:grid-cols-3 lg:gap-7">
-          {COMPLEMENTARY.map((item, index) => (
-            <motion.div
-              key={item.href}
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.7, delay: index * 0.07, ease: EASE }}
-            >
-              <Link
-                href={item.href}
-                className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-revival-gold/20 bg-white p-7 shadow-sm transition-all duration-500 hover:-translate-y-1.5 hover:border-revival-gold/50 hover:shadow-[0_30px_80px_-30px_rgba(15,15,15,0.35)]"
-              >
-                <span
-                  aria-hidden
-                  className="absolute inset-x-7 top-0 h-px origin-left scale-x-0 bg-gradient-to-r from-revival-gold via-revival-gold/70 to-transparent transition-transform duration-500 group-hover:scale-x-100"
-                />
-                <div className="flex items-start justify-between gap-4">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-revival-gold to-revival-gold-light text-revival-dark">
-                    <Sparkles className="h-5 w-5" />
-                  </span>
-                  <span
-                    aria-hidden
-                    className="font-heading text-3xl italic leading-none text-revival-gold/50 sm:text-4xl"
-                  >
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                </div>
-                <p className="mt-5 text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-revival-gold">
-                  Complementary
-                </p>
-                <h3 className="mt-3 font-heading text-xl leading-tight text-revival-dark sm:text-2xl">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-sm font-light leading-relaxed text-revival-charcoal/75">
-                  {item.text}
-                </p>
-                <span className="mt-5 inline-flex items-center gap-2 text-sm text-revival-gold">
-                  {item.cta}
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                </span>
-              </Link>
-            </motion.div>
           ))}
         </div>
       </div>
