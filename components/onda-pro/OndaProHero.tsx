@@ -1,6 +1,7 @@
 "use client";
 
 import PageHero from "@/components/ui/PageHero";
+import { ZENOTI } from "@/lib/content/home";
 
 export default function OndaProHero() {
   return (
@@ -34,6 +35,7 @@ export default function OndaProHero() {
         "ONDA Pro Coolwaves treatment session at Revival Health and Wellness",
         "ONDA Pro device used for personalized body contouring consultations",
       ]}
+      primary={{ label: "Book $50 Deposit Consultation", href: ZENOTI, external: true }}
       secondary={{ label: "View Aura 3D progress", href: "#before-after" }}
     />
   );
