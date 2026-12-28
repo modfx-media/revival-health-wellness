@@ -1,6 +1,9 @@
 import { cmsPageMetadata } from "@/lib/cms/generateMeta";
+import { getPageContent } from "@/lib/cms/page-content";
+import { notFound } from "next/navigation";
 import { buildMetadata } from "@/lib/metadata";
 import { serviceSchema, breadcrumbSchema, jsonLd } from "@/lib/schema";
+import { servicePageDefaults } from "@/lib/content/service-pages";
 import ServicePage from "@/components/templates/ServicePage";
 
 const TITLE = "IV Hydration";
@@ -17,7 +20,9 @@ export async function generateMetadata() {
   return cmsPageMetadata(fallback);
 }
 
-export default function Page() {
+export default async function Page() {
+  const content = (await getPageContent(PATH)) ?? servicePageDefaults(PATH);
+  if (!content) notFound();
   return (
     <>
       <script
@@ -32,7 +37,19 @@ export default function Page() {
           ]),
         }}
       />
-      <ServicePage eyebrow="Wellness" title={TITLE} intro={DESCRIPTION} />
+      <ServicePage
+        eyebrow={content.eyebrow}
+        title={content.title}
+        intro={content.intro}
+        highlights={content.highlights}
+        gallery={content.gallery.length ? content.gallery : undefined}
+        expectHeading={content.expectHeading}
+        expectBody={content.expectBody}
+        ctaTitle={content.ctaTitle}
+        ctaSubtitle={content.ctaSubtitle}
+        ctaPrimaryLabel={content.ctaPrimaryLabel}
+        ctaPrimaryHref={content.ctaPrimaryHref}
+      />
     </>
   );
 }

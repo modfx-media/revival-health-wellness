@@ -234,6 +234,23 @@ async function main() {
           sourceUrl: record.sourceUrl,
           legacyBody: record.legacyBody,
           ...(content ? { content } : {}),
+          ...(record.servicePage
+            ? {
+                servicePage: {
+                  eyebrow: record.servicePage.eyebrow,
+                  title: record.servicePage.title,
+                  intro: record.servicePage.intro,
+                  highlights: record.servicePage.highlights.map((item) => ({ item })),
+                  gallery: record.servicePage.gallery.map((src) => ({ src })),
+                  expectHeading: record.servicePage.expectHeading,
+                  expectBody: record.servicePage.expectBody,
+                  ctaTitle: record.servicePage.ctaTitle,
+                  ctaSubtitle: record.servicePage.ctaSubtitle,
+                  ctaPrimaryLabel: record.servicePage.ctaPrimaryLabel,
+                  ctaPrimaryHref: record.servicePage.ctaPrimaryHref,
+                },
+              }
+            : {}),
           meta: {
             title: record.metaTitle || record.title,
             description: record.metaDescription || record.excerpt,

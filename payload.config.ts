@@ -48,6 +48,7 @@ export default buildConfig({
     outputFile: path.resolve(dirname, "payload-types.ts"),
   },
   db: vercelPostgresAdapter({
+    migrationDir: path.resolve(dirname, "migrations"),
     pool: {
       connectionString: process.env.DATABASE_URL || "",
       max: process.env.CMS_IMPORT_APPLY === "1" ? 1 : 10,

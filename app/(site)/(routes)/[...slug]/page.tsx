@@ -1,8 +1,10 @@
 import { cmsPageMetadata } from "@/lib/cms/generateMeta";
+import { getPageContent } from "@/lib/cms/page-content";
 import { notFound } from "next/navigation";
 import { buildMetadata, geoLeafDescription, geoLeafTitle } from "@/lib/metadata";
 import { geoBusinessSchema, breadcrumbSchema, jsonLd } from "@/lib/schema";
-import { getAllGeoPages, getGeoPage, geoHighlights } from "@/lib/locations";
+import { servicePageDefaults } from "@/lib/content/service-pages";
+import { getAllGeoPages, getGeoPage } from "@/lib/locations";
 import ServicePage from "@/components/templates/ServicePage";
 
 /** Pre-render every geo landing page at build time. */
@@ -39,6 +41,10 @@ export default async function GeoPage({ params }: GeoRouteProps) {
 
   if (!geo) notFound();
 
+  const content =
+    (await getPageContent(`/${geo.slug}`)) ?? servicePageDefaults(`/${geo.slug}`);
+  if (!content) notFound();
+
   return (
     <>
       <script
@@ -61,10 +67,17 @@ export default async function GeoPage({ params }: GeoRouteProps) {
         }}
       />
       <ServicePage
-        eyebrow={`${geo.service.eyebrow} · ${geo.city.name}, NV`}
-        title={geo.title}
-        intro={geo.description}
-        highlights={geoHighlights(geo)}
+        eyebrow={content.eyebrow}
+        title={content.title}
+        intro={content.intro}
+        highlights={content.highlights}
+        gallery={content.gallery.length ? content.gallery : undefined}
+        expectHeading={content.expectHeading}
+        expectBody={content.expectBody}
+        ctaTitle={content.ctaTitle}
+        ctaSubtitle={content.ctaSubtitle}
+        ctaPrimaryLabel={content.ctaPrimaryLabel}
+        ctaPrimaryHref={content.ctaPrimaryHref}
       />
     </>
   );

@@ -40,6 +40,42 @@ export const Pages: CollectionConfig = {
       },
     },
     {
+      name: "servicePage",
+      type: "group",
+      admin: {
+        description:
+          "Service and geo template copy. Empty fields keep the designed ServicePage text.",
+        condition: (data) =>
+          data?.pageKind === "geo" ||
+          data?.path === "/iv-hydration" ||
+          data?.slug === "iv-hydration",
+      },
+      fields: [
+        { name: "eyebrow", type: "text" },
+        { name: "title", type: "text" },
+        { name: "intro", type: "textarea" },
+        {
+          name: "highlights",
+          type: "array",
+          fields: [{ name: "item", type: "text" }],
+        },
+        {
+          name: "gallery",
+          type: "array",
+          admin: {
+            description: "Hero image paths. Leave empty to keep the title-based gallery.",
+          },
+          fields: [{ name: "src", type: "text" }],
+        },
+        { name: "expectHeading", type: "text" },
+        { name: "expectBody", type: "textarea" },
+        { name: "ctaTitle", type: "text" },
+        { name: "ctaSubtitle", type: "textarea" },
+        { name: "ctaPrimaryLabel", type: "text" },
+        { name: "ctaPrimaryHref", type: "text" },
+      ],
+    },
+    {
       name: "pageKind",
       type: "select",
       defaultValue: "content",

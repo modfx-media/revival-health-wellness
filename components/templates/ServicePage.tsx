@@ -1,6 +1,10 @@
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import CTABanner from "@/components/ui/CTABanner";
 import PageHero from "@/components/ui/PageHero";
+import {
+  DEFAULT_SERVICE_HIGHLIGHTS,
+  SERVICE_PAGE_FRAME,
+} from "@/lib/content/service-pages";
 import { CheckCircle2 } from "lucide-react";
 
 export type ServicePageProps = {
@@ -16,6 +20,12 @@ export type ServicePageProps = {
    * homepage hero images.
    */
   gallery?: string[];
+  expectHeading?: string;
+  expectBody?: string;
+  ctaTitle?: string;
+  ctaSubtitle?: string;
+  ctaPrimaryLabel?: string;
+  ctaPrimaryHref?: string;
 };
 
 /**
@@ -138,13 +148,14 @@ export default function ServicePage({
   eyebrow,
   title,
   intro,
-  highlights = [
-    "Personalized treatment plans built around your goals",
-    "Physician-led, evidence-based protocols",
-    "Comfortable, discreet, concierge-level care",
-    "In-clinic and telehealth options available",
-  ],
+  highlights = DEFAULT_SERVICE_HIGHLIGHTS,
   gallery,
+  expectHeading = SERVICE_PAGE_FRAME.expectHeading,
+  expectBody = SERVICE_PAGE_FRAME.expectBody,
+  ctaTitle = SERVICE_PAGE_FRAME.ctaTitle,
+  ctaSubtitle = SERVICE_PAGE_FRAME.ctaSubtitle,
+  ctaPrimaryLabel = SERVICE_PAGE_FRAME.ctaPrimaryLabel,
+  ctaPrimaryHref = SERVICE_PAGE_FRAME.ctaPrimaryHref,
 }: ServicePageProps) {
   const heroGallery = resolveGallery(title, gallery);
   return (
@@ -166,12 +177,8 @@ export default function ServicePage({
             </div>
           </div>
           <div>
-            <h2 className="text-3xl text-revival-dark">What to expect</h2>
-            <p className="mt-4 text-revival-charcoal/80">
-              Our team will guide you through every step, from your initial
-              consultation and personalized plan to treatment and ongoing
-              support. Here&apos;s what sets this experience apart:
-            </p>
+            <h2 className="text-3xl text-revival-dark">{expectHeading}</h2>
+            <p className="mt-4 text-revival-charcoal/80">{expectBody}</p>
             <ul className="mt-6 space-y-3">
               {highlights.map((item) => (
                 <li key={item} className="flex items-start gap-3">
@@ -185,7 +192,12 @@ export default function ServicePage({
       </AnimatedSection>
 
       <div className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
-        <CTABanner />
+        <CTABanner
+          title={ctaTitle}
+          subtitle={ctaSubtitle}
+          primaryLabel={ctaPrimaryLabel}
+          primaryHref={ctaPrimaryHref}
+        />
       </div>
     </>
   );
