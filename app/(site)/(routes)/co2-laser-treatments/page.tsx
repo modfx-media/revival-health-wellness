@@ -553,4 +553,4 @@ export default function Co2LaserTreatmentsPage() {
 }
 
 
-export const revalidate = 300;
+export const revalidate = 3600;

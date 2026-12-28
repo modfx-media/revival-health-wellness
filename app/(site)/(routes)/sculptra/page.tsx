@@ -194,4 +194,4 @@ export default function SculptraPage() {
   );
 }
 
-export const revalidate = 300;
+export const revalidate = 3600;

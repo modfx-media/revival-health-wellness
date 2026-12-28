@@ -24,7 +24,7 @@ import { CLINICS } from "@/lib/content/clinics";
 import { getLiveCities, getLiveServices, areaPath } from "@/lib/areas";
 
 
-export const revalidate = 300;
+export const revalidate = 3600;
 const TITLE = "Sitemap";
 const PATH = "/sitemap-page/";
 const DESCRIPTION =

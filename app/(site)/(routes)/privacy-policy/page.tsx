@@ -61,4 +61,4 @@ export default function PrivacyPolicyPage() {
   );
 }
 
-export const revalidate = 300;
+export const revalidate = 3600;

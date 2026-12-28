@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import { cache } from "react";
 
 import { BLOG_POSTS, type BlogPost } from "@/lib/content/blog";
@@ -5,10 +6,16 @@ import { BLOG_POSTS, type BlogPost } from "@/lib/content/blog";
 import { cmsDocToBlogPost, mergeBlogPosts, publicBlogPosts, type CmsBlogSource } from "./blog-posts";
 import { listLivePublishedBlogPosts, loadLivePublishedBlog } from "./live-posts";
 import { publicDoc, publicReadOptions, withPublishedStatus } from "./public-query";
-import { getCms, queryRoutedContentByPath, type CmsDoc } from "./queries";
+import {
+  CMS_CACHE_SECONDS,
+  CMS_CACHE_TAG,
+  getCms,
+  queryRoutedContentByPath,
+  type CmsDoc,
+} from "./queries";
 import { withCMS } from "./safe";
 
-export const listPublishedBlogPosts = cache(async (): Promise<BlogPost[]> => {
+async function findPublishedBlogPosts(): Promise<BlogPost[]> {
   const cms = await getCms();
   const docs: CmsDoc[] = [];
   let page = 1;
@@ -33,7 +40,15 @@ export const listPublishedBlogPosts = cache(async (): Promise<BlogPost[]> => {
   return docs
     .map((doc) => cmsDocToBlogPost(doc as CmsBlogSource))
     .filter((post): post is BlogPost => Boolean(post));
-});
+}
+
+const cachedPublishedBlogPosts = unstable_cache(
+  findPublishedBlogPosts,
+  ["cms:blog-posts"],
+  { tags: [CMS_CACHE_TAG], revalidate: CMS_CACHE_SECONDS },
+);
+
+export const listPublishedBlogPosts = cache(() => cachedPublishedBlogPosts());
 
 /** Database posts when Payload is configured, otherwise the live published API. */
 export async function publishedBlogPosts(): Promise<BlogPost[]> {

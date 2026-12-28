@@ -281,4 +281,4 @@ export default function GLP1Page() {
   );
 }
 
-export const revalidate = 300;
+export const revalidate = 3600;

@@ -2,6 +2,7 @@ import type { CollectionConfig } from "payload";
 
 import { anyone, authenticated } from "../access";
 import { uniqueTextField } from "../fields";
+import { revalidateAfterChange, revalidateAfterDelete } from "../hooks";
 
 export const Media: CollectionConfig = {
   slug: "media",
@@ -33,4 +34,8 @@ export const Media: CollectionConfig = {
       admin: { description: "Stable id from the content import. Leave blank for new uploads." },
     }),
   ],
+  hooks: {
+    afterChange: [revalidateAfterChange],
+    afterDelete: [revalidateAfterDelete],
+  },
 };
