@@ -44,6 +44,37 @@ export default function PrivacyPolicyPage() {
           information.
         </p>
         <h2 className="pt-4 font-heading text-2xl text-revival-warm-white">
+          Microsoft Clarity
+        </h2>
+        <p>
+          We partner with Microsoft Clarity and Microsoft Advertising to capture
+          how you use and interact with our website through behavioral metrics,
+          heatmaps, and session replay to improve and market our
+          products/services.
+        </p>
+        <p>
+          Website usage data is captured using first- and third-party cookies
+          and other tracking technologies to determine the popularity of
+          products/services and online activity.
+        </p>
+        <p>
+          We also use this information for site optimization, fraud/security
+          purposes, and advertising.
+        </p>
+        <p>
+          For more information about how Microsoft collects and uses your data,
+          visit the Microsoft Privacy Statement at{" "}
+          <a
+            href="https://privacy.microsoft.com/en-US/privacystatement"
+            className="text-revival-gold"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            https://privacy.microsoft.com/en-US/privacystatement
+          </a>
+          .
+        </p>
+        <h2 className="pt-4 font-heading text-2xl text-revival-warm-white">
           Contact
         </h2>
         <p>
