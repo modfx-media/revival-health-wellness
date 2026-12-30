@@ -1,6 +1,7 @@
 import type { CollectionConfig } from "payload";
 
 import { authenticated } from "../access";
+import { revalidateAfterChange, revalidateAfterDelete } from "../hooks";
 
 export const Users: CollectionConfig = {
   slug: "users",
@@ -32,4 +33,8 @@ export const Users: CollectionConfig = {
       ],
     },
   ],
+  hooks: {
+    afterChange: [revalidateAfterChange],
+    afterDelete: [revalidateAfterDelete],
+  },
 };
