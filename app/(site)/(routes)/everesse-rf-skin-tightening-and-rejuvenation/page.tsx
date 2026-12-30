@@ -388,4 +388,4 @@ export default function EveresseRfPage() {
   );
 }
 
-export const revalidate = 300;
+export const revalidate = 3600;

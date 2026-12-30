@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { draftMode } from "next/headers";
 import { blogDocumentTitle, cmsPageMetadata } from "@/lib/cms/generateMeta";
 import { queryPublishedMeta } from "@/lib/cms/queries";
 import { mergeBlogPosts } from "@/lib/cms/blog-posts";
@@ -30,7 +29,7 @@ export function generateStaticParams(): Params[] {
 
 /** Published CMS slugs that are not in the designed list still render. */
 export const dynamicParams = true;
-export const revalidate = 300;
+export const revalidate = 3600;
 
 /** The post's own cover. A missing image stays empty instead of a shared default. */
 function resolvePost(post: BlogPost) {
@@ -48,14 +47,6 @@ function resolvePost(post: BlogPost) {
   return { canonical, ogImage, metaTitle, metaDescription, publishDate };
 }
 
-async function drafting(): Promise<boolean> {
-  try {
-    return (await draftMode()).isEnabled;
-  } catch {
-    return false;
-  }
-}
-
 /** CMS fields win on the same slug. A missing CMS cover keeps the designed image. */
 async function publishedOrDesigned(slug: string): Promise<BlogPost | undefined> {
   const published = await resolvePublishedBlog(slug);
@@ -69,7 +60,6 @@ async function publishedOrDesigned(slug: string): Promise<BlogPost | undefined> 
 async function visiblePost(slug: string): Promise<BlogPost | undefined> {
   const post = await publishedOrDesigned(slug);
   if (!post) return undefined;
-  if (await drafting()) return post;
   if (isFutureBlogDate(post.publishDate ?? post.date)) return undefined;
   return post;
 }

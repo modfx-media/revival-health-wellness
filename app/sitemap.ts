@@ -19,7 +19,7 @@ import { normalizePath } from "@/lib/cms/url";
 import { redirectedBlogPaths } from "@/lib/seo/duplicate-blog-redirects";
 
 
-export const revalidate = 300;
+export const revalidate = 3600;
 /** Blog posts are boosted above general content pages. */
 const BLOG_PRIORITY = 0.85;
 

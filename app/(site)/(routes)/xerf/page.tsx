@@ -382,4 +382,4 @@ export default function XerfPage() {
   );
 }
 
-export const revalidate = 300;
+export const revalidate = 3600;

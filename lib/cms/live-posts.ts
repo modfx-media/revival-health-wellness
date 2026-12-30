@@ -1,7 +1,7 @@
 import { cache } from "react";
 
 import { cmsDocToBlogPost, type CmsBlogSource } from "./blog-posts";
-import type { CmsDoc } from "./queries";
+import { CMS_CACHE_SECONDS, type CmsDoc } from "./queries";
 import type { BlogPost } from "@/lib/content/blog";
 
 const LIVE_POSTS_API = "https://revivalhealthandwellnessgroup.com/api/posts/";
@@ -27,7 +27,7 @@ export const listLivePublishedDocs = cache(async (): Promise<CmsDoc[]> => {
       url.searchParams.set("sort", "-publishDate");
       url.searchParams.set("depth", "1");
 
-      const response = await fetch(url, { next: { revalidate: 300 } });
+      const response = await fetch(url, { next: { revalidate: CMS_CACHE_SECONDS } });
       if (!response.ok) break;
 
       const data = (await response.json()) as PostsPage;

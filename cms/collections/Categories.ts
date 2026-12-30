@@ -2,6 +2,7 @@ import type { CollectionConfig } from "payload";
 
 import { anyone, authenticated } from "../access";
 import { uniqueTextField } from "../fields";
+import { revalidateAfterChange, revalidateAfterDelete } from "../hooks";
 
 export const Categories: CollectionConfig = {
   slug: "categories",
@@ -20,4 +21,8 @@ export const Categories: CollectionConfig = {
     uniqueTextField("slug"),
     uniqueTextField("legacyId"),
   ],
+  hooks: {
+    afterChange: [revalidateAfterChange],
+    afterDelete: [revalidateAfterDelete],
+  },
 };

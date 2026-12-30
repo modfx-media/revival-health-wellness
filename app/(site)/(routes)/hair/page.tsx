@@ -282,4 +282,4 @@ export default function HairPage() {
   );
 }
 
-export const revalidate = 300;
+export const revalidate = 3600;

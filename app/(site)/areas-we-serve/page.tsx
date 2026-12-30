@@ -244,4 +244,4 @@ export default function AreasWeServeIndexPage() {
   );
 }
 
-export const revalidate = 300;
+export const revalidate = 3600;

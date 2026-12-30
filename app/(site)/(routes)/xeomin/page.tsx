@@ -209,4 +209,4 @@ export default function XeominPage() {
   );
 }
 
-export const revalidate = 300;
+export const revalidate = 3600;

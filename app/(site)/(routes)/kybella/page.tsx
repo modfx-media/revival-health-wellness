@@ -223,4 +223,4 @@ export default function KybellaPage() {
   );
 }
 
-export const revalidate = 300;
+export const revalidate = 3600;

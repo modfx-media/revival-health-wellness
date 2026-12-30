@@ -96,4 +96,4 @@ export default function OndaProPage() {
   );
 }
 
-export const revalidate = 300;
+export const revalidate = 3600;
