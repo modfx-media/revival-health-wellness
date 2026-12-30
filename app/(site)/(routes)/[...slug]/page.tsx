@@ -1,7 +1,8 @@
+import { cmsConfigured } from "@/lib/cache-fallback";
 import { cmsPageMetadata } from "@/lib/cms/generateMeta";
 import { mergeCmsMeta } from "@/lib/cms/merge-meta";
 import { queryRoutedContentByPath } from "@/lib/cms/queries";
-import { withCMS } from "@/lib/cms/safe";
+import { withCmsTimeout } from "@/lib/cms/safe";
 import { normalizePath } from "@/lib/cms/url";
 import { RenderRoutedContent } from "@/components/cms/RenderRoutedContent";
 import { notFound } from "next/navigation";
@@ -23,7 +24,9 @@ type GeoRouteProps = { params: Promise<{ slug: string[] }> };
 
 async function cmsRoutedPath(slug: string[]) {
   const path = normalizePath(`/${slug.join("/")}`);
-  return withCMS(() => queryRoutedContentByPath(path), null);
+  // A successful miss is a real 404. A CMS error throws so ISR never stores one.
+  if (!cmsConfigured()) return null;
+  return withCmsTimeout(queryRoutedContentByPath(path), "routed content");
 }
 
 export async function generateMetadata({ params }: GeoRouteProps) {
