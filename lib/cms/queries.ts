@@ -1,4 +1,3 @@
-import { draftMode } from "next/headers";
 import { getPayload } from "payload";
 import { unstable_cache } from "next/cache";
 import { cache } from "react";
@@ -43,14 +42,6 @@ export type CmsDoc = {
   meta?: CmsMeta | null;
   category?: { title?: string | null } | string | number | null;
 };
-
-async function draftEnabled(): Promise<boolean> {
-  try {
-    return (await draftMode()).isEnabled;
-  } catch {
-    return false;
-  }
-}
 
 export async function getCms() {
   return getPayload({ config });
@@ -100,12 +91,14 @@ const cachedPublishedRoutedContent = unstable_cache(
   { tags: [CMS_CACHE_TAG], revalidate: CMS_CACHE_SECONDS },
 );
 
-/** Draft preview reads bypass the cache. Public reads are cached and always published-only. */
 export const queryRoutedContentByPath = cache(async (path: string) => {
-  const normalized = normalizePath(path);
-  if (await draftEnabled()) return findRoutedContent(normalized, true);
-  return cachedPublishedRoutedContent(normalized);
+  return cachedPublishedRoutedContent(normalizePath(path));
 });
+
+/** Preview only. Uncached and includes drafts, so it runs from the dynamic draft route. */
+export async function queryDraftRoutedContentByPath(path: string) {
+  return findRoutedContent(normalizePath(path), true);
+}
 
 async function findPublishedMeta(normalized: string): Promise<CmsDoc | null> {
   const cms = await payload();

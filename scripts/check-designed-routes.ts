@@ -32,6 +32,7 @@ const KNOWN_DYNAMIC = new Set([
   "areas-we-serve/[city]/[service]",
   "[...slug]",
   "blogs/[slug]",
+  "next/draft/[[...path]]",
 ]);
 
 const files = walk(root);

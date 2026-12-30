@@ -2,9 +2,6 @@ import type { Metadata } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
 import Script from "next/script";
 import "../globals.css";
-import { headers } from "next/headers";
-import { CMSRoute } from "@/components/cms/CMSRoute";
-import { normalizePath } from "@/lib/cms/url";
 import { organizationSchema, websiteSchema, jsonLd } from "@/lib/schema";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -55,12 +52,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://revivalhealthandwellnessgroup.com" },
 };
 
-async function SiteContent({ children }: { children: React.ReactNode }) {
-  const pathname = (await headers()).get("x-pathname");
-  if (!pathname) return children;
-  return <CMSRoute path={normalizePath(pathname)}>{children}</CMSRoute>;
-}
-
 export default async function RootLayout({
   children,
 }: Readonly<{
@@ -103,7 +94,7 @@ export default async function RootLayout({
         />
         <Header />
         <MainWrapper>
-          <SiteContent>{children}</SiteContent>
+          {children}
         </MainWrapper>
         <Footer />
         <StickyBookBar />
