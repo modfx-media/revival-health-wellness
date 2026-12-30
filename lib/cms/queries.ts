@@ -171,6 +171,9 @@ async function findPublishedForSitemap(): Promise<CmsDoc[]> {
       );
       if (!result.hasNextPage) break;
       page += 1;
+      if (page >= 50 && result.hasNextPage) {
+        throw new Error(`[cms] sitemap pagination incomplete for ${collection}`);
+      }
     }
   }
 

@@ -1,10 +1,14 @@
 import { cache } from "react";
 
 import { cmsDocToBlogPost, type CmsBlogSource } from "./blog-posts";
-import { CMS_CACHE_SECONDS, type CmsDoc } from "./queries";
+import type { CmsDoc } from "./queries";
+
+/** Matches `CMS_CACHE_SECONDS` in queries.ts. Kept local so this reader stays Payload-free. */
+const CMS_CACHE_SECONDS = 3600;
 import type { BlogPost } from "@/lib/content/blog";
 
 const LIVE_POSTS_API = "https://revivalhealthandwellnessgroup.com/api/posts/";
+const LIVE_POSTS_PAGE_LIMIT = 20;
 
 type PostsPage = {
   docs?: CmsDoc[];
@@ -15,33 +19,40 @@ type PostsPage = {
  * Published posts from the live Payload API.
  * Local dev has no database, so the designed list stops at the last file
  * in lib/content/blog.ts. The clinic keeps newer articles in Payload.
+ *
+ * Throws on HTTP failure or incomplete pagination so callers never cache []
+ * or a partial list.
  */
-export const listLivePublishedDocs = cache(async (): Promise<CmsDoc[]> => {
+export async function fetchLivePublishedDocs(): Promise<CmsDoc[]> {
   const docs: CmsDoc[] = [];
 
-  try {
-    for (let page = 1; page < 20; page += 1) {
-      const url = new URL(LIVE_POSTS_API);
-      url.searchParams.set("limit", "100");
-      url.searchParams.set("page", String(page));
-      url.searchParams.set("sort", "-publishDate");
-      url.searchParams.set("depth", "1");
+  for (let page = 1; page < LIVE_POSTS_PAGE_LIMIT; page += 1) {
+    const url = new URL(LIVE_POSTS_API);
+    url.searchParams.set("limit", "100");
+    url.searchParams.set("page", String(page));
+    url.searchParams.set("sort", "-publishDate");
+    url.searchParams.set("depth", "1");
 
-      const response = await fetch(url, { next: { revalidate: CMS_CACHE_SECONDS } });
-      if (!response.ok) break;
-
-      const data = (await response.json()) as PostsPage;
-      docs.push(
-        ...(data.docs ?? []).filter((doc) => doc._status !== "draft"),
+    const response = await fetch(url, { next: { revalidate: CMS_CACHE_SECONDS } });
+    if (!response.ok) {
+      throw new Error(
+        `[cms] live posts HTTP ${response.status} ${response.statusText}`.trim(),
       );
-      if (!data.hasNextPage) break;
     }
-  } catch (error) {
-    console.error("[cms] live posts", error);
+
+    const data = (await response.json()) as PostsPage;
+    if (!Array.isArray(data.docs)) {
+      throw new Error("[cms] live posts response missing docs");
+    }
+
+    docs.push(...data.docs.filter((doc) => doc._status !== "draft"));
+    if (!data.hasNextPage) return docs;
   }
 
-  return docs;
-});
+  throw new Error("[cms] live posts pagination incomplete");
+}
+
+export const listLivePublishedDocs = cache(fetchLivePublishedDocs);
 
 export const listLivePublishedBlogPosts = cache(async (): Promise<BlogPost[]> => {
   const docs = await listLivePublishedDocs();

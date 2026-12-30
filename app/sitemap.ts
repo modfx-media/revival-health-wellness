@@ -11,9 +11,14 @@ import {
   SUB_SERVICES,
   UTILITY_PAGES,
 } from "@/lib/cms/site-paths";
+import {
+  cmsConfigured,
+  isProductionBuild,
+  serveUncachedFallback,
+} from "@/lib/cache-fallback";
 import { listLivePublishedDocs } from "@/lib/cms/live-posts";
-import { listPublishedForSitemap } from "@/lib/cms/queries";
-import { withCMS } from "@/lib/cms/safe";
+import { listPublishedForSitemap, type CmsDoc } from "@/lib/cms/queries";
+import { withCmsTimeout } from "@/lib/cms/safe";
 import { blogCalendarDay, isFutureBlogDate } from "@/lib/cms/dates";
 import { normalizePath } from "@/lib/cms/url";
 import { redirectedBlogPaths } from "@/lib/seo/duplicate-blog-redirects";
@@ -30,11 +35,24 @@ function url(path: string): string {
   return new URL(p, SITE.url).toString();
 }
 
+async function publishedDocsForSitemap(): Promise<CmsDoc[]> {
+  try {
+    if (cmsConfigured()) {
+      return await withCmsTimeout(listPublishedForSitemap(), "sitemap");
+    }
+    return await listLivePublishedDocs();
+  } catch (error) {
+    console.error("[sitemap]", error);
+    // Build may emit the designed URL list. Runtime throws so Next keeps the
+    // previous sitemap instead of caching one missing CMS URLs or exclusions.
+    if (isProductionBuild()) return serveUncachedFallback([]);
+    throw error;
+  }
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
-  const published =
-    (await withCMS(() => listPublishedForSitemap(), null)) ??
-    (await listLivePublishedDocs());
+  const published = await publishedDocsForSitemap();
   const hidden = new Set(
     published
       .filter((doc) => doc.meta?.noIndex || doc.meta?.excludeFromSitemap)

@@ -2,6 +2,11 @@ import { unstable_cache } from "next/cache";
 import { cache } from "react";
 
 import { BLOG_POSTS, type BlogPost } from "@/lib/content/blog";
+import {
+  cmsConfigured,
+  rethrowNextInternal,
+  serveUncachedFallback,
+} from "@/lib/cache-fallback";
 
 import { cmsDocToBlogPost, mergeBlogPosts, publicBlogPosts, type CmsBlogSource } from "./blog-posts";
 import { listLivePublishedBlogPosts, loadLivePublishedBlog } from "./live-posts";
@@ -13,7 +18,7 @@ import {
   queryRoutedContentByPath,
   type CmsDoc,
 } from "./queries";
-import { withCMS } from "./safe";
+import { withCmsTimeout } from "./safe";
 
 async function findPublishedBlogPosts(): Promise<BlogPost[]> {
   const cms = await getCms();
@@ -35,6 +40,9 @@ async function findPublishedBlogPosts(): Promise<BlogPost[]> {
     );
     if (!result.hasNextPage) break;
     page += 1;
+    if (page >= 20 && result.hasNextPage) {
+      throw new Error("[cms] blog post pagination incomplete");
+    }
   }
 
   return docs
@@ -50,18 +58,39 @@ const cachedPublishedBlogPosts = unstable_cache(
 
 export const listPublishedBlogPosts = cache(() => cachedPublishedBlogPosts());
 
+function designedBlogSlug(slug: string): boolean {
+  return BLOG_POSTS.some((post) => post.slug === slug);
+}
+
 /** Database posts when Payload is configured, otherwise the live published API. */
 export async function publishedBlogPosts(): Promise<BlogPost[]> {
-  const fromDatabase = await withCMS(() => listPublishedBlogPosts(), null);
-  if (fromDatabase) return fromDatabase;
-  return listLivePublishedBlogPosts();
+  try {
+    if (cmsConfigured()) {
+      return await withCmsTimeout(listPublishedBlogPosts(), "blog posts");
+    }
+    return await listLivePublishedBlogPosts();
+  } catch (error) {
+    rethrowNextInternal(error);
+    console.error("[cms] blog posts", error);
+    // Designed posts still render. An empty CMS list is not stored in ISR.
+    return serveUncachedFallback([]);
+  }
 }
 
 export async function resolvePublishedBlog(slug: string) {
-  const fromDatabase = await withCMS(() => loadPublishedBlog(slug), null);
-  if (fromDatabase) return fromDatabase;
-  if (process.env.DATABASE_URL && process.env.PAYLOAD_SECRET) return null;
-  return loadLivePublishedBlog(slug);
+  try {
+    if (cmsConfigured()) {
+      return await withCmsTimeout(loadPublishedBlog(slug), `blog ${slug}`);
+    }
+    return await loadLivePublishedBlog(slug);
+  } catch (error) {
+    rethrowNextInternal(error);
+    console.error("[cms] blog", slug, error);
+    // Designed articles can fall back uncached. CMS-only slugs must throw so a
+    // DB blip never caches a 404.
+    if (designedBlogSlug(slug)) return serveUncachedFallback(null);
+    throw error;
+  }
 }
 
 export async function relatedJournalPosts(post: BlogPost, limit = 3): Promise<BlogPost[]> {
