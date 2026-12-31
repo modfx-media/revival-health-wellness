@@ -97,6 +97,8 @@ export const PRIMARY_NAV: NavItem[] = [
             href: "/everesse-rf-skin-tightening-and-rejuvenation/",
           },
           { label: "XERF Skin, Sculpting & Lifting", href: "/xerf/" },
+          { label: "K-Luxe - Skin Rejuvenation", href: "/k-luxe/" },
+          { label: "HELIX Laser Skin Resurfacing", href: "/helix/" },
           { label: "Emsculpt Neo", href: "/emsculpt-neo/" },
           { label: "Microneedling", href: "/microneedling/" },
           { label: "Under Eye Treatment", href: "/under-eye-treatment/" },

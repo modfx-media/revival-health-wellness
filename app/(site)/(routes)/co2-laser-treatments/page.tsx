@@ -530,10 +530,10 @@ export default function Co2LaserTreatmentsPage() {
               "Boost collagen and refine skin texture - a natural complement to CO₂ laser resurfacing.",
           },
           {
-            label: "Sculptra®",
-            href: "/sculptra/",
+            label: "HELIX Laser Skin Resurfacing",
+            href: "/helix/",
             blurb:
-              "Restore volume gradually with collagen-stimulating Sculptra® as your CO₂ results build.",
+              "A customizable laser option for texture, tone, scars, and a brighter complexion.",
           },
         ]}
       />

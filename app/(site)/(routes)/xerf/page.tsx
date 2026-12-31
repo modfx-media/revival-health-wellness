@@ -364,10 +364,10 @@ export default function XerfPage() {
               "Collagen induction through controlled micro-channels - layers beautifully with Xerf for texture and firmness.",
           },
           {
-            label: "PDO Thread Lifts",
-            href: "/pdo-thread-lifts/",
+            label: "K-Luxe",
+            href: "/k-luxe/",
             blurb:
-              "Instant lift plus long-term collagen - combine with Xerf for a comprehensive non-surgical lifting protocol.",
+              "K-Luxe keeps the XERF firming step and adds the Ultra Laser MD for tone, texture, and brightness.",
           },
         ]}
       />

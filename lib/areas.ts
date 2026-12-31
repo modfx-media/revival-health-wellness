@@ -1287,7 +1287,7 @@ export const SERVICES: Service[] = [
     ],
     pillarHref: "/k-luxe/",
     heroImage: "/images/k-luxe/k-luxe-banner.png",
-    live: false,
+    live: SHARED_LIVE,
   },
   {
     slug: "helix",
@@ -1313,7 +1313,7 @@ export const SERVICES: Service[] = [
     ],
     pillarHref: "/helix/",
     heroImage: "/images/helix/helix-hero-banner.png",
-    live: false,
+    live: SHARED_LIVE,
   },
   {
     slug: "aura-3d",

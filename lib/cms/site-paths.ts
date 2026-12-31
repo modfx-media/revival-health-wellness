@@ -12,7 +12,7 @@ export const PILLAR_SERVICES = [
  * Sub-service / treatment pages (SUPs). Every one of these is a CMS page draft.
  */
 /** Designed pages that stay in the repo but are not listed or linked. */
-export const HIDDEN_FRONTEND_SLUGS = ["helix", "k-luxe"] as const;
+export const HIDDEN_FRONTEND_SLUGS = [] as const;
 
 export const SUB_SERVICES = [
   "aura-3d",

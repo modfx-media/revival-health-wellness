@@ -46,6 +46,20 @@ const SKIN_SERVICES = [
       "Restylane is a hyaluronic acid filler for lips and smile lines. Appointments are typically under an hour, and added volume can be seen almost immediately. Your injector matches the gel to the look you want.",
   },
   {
+    label: "K-Luxe",
+    href: "/k-luxe/",
+    image: "/images/k-luxe/k-luxe-banner.png",
+    blurb:
+      "K-Luxe pairs XERF with the Ultra Laser MD. XERF firms the deeper skin, and Ultra refreshes tone, texture, and brightness. Your provider plans both around your skin.",
+  },
+  {
+    label: "HELIX",
+    href: "/helix/",
+    image: "/images/helix/helix-hero-banner.png",
+    blurb:
+      "HELIX is a customizable laser treatment for texture, tone, scars, and a brighter complexion. Treatment can range from gentle renewal to more intensive resurfacing.",
+  },
+  {
     label: "Kybella",
     href: "/kybella/",
     image: "/images/skin/kybella1-e1756330196741.jpg",
