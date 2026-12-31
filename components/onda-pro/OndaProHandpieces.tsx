@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import { GoldItalic, OndaEyebrow, OndaHeading } from "@/components/onda-pro/editorial";
@@ -27,16 +28,22 @@ const FEATURES = [
 
 const HANDPIECES = [
   {
-    name: "Pocket",
-    text: "A smaller handpiece for more focused zones, selected when anatomy and labeling support that choice.",
+    name: "Pocket Handpiece",
+    depth: "Approx. 3 mm",
+    subtitle: "Precision firming & lifting",
+    text: "Designed for delicate, smaller treatment areas to improve the appearance of skin laxity and enhance natural contours.",
   },
   {
-    name: "Shallow",
-    text: "A versatile handpiece used across several body areas after the provider reviews tissue depth and comfort.",
+    name: "Shallow Handpiece",
+    depth: "Approx. 7 mm",
+    subtitle: "Skin tightening & cellulite smoothing",
+    text: "Targets superficial fatty tissue and connective tissue to improve the appearance of cellulite, skin firmness, and texture.",
   },
   {
-    name: "Deep",
-    text: "A handpiece often considered for larger zones such as the thighs, again only when clinically suitable.",
+    name: "Deep Handpiece",
+    depth: "Approx. 12 mm",
+    subtitle: "Targeted fat reduction & body contouring",
+    text: "Delivers energy deeper into subcutaneous fatty tissue, targeting localized fat deposits in larger treatment areas.",
   },
 ] as const;
 
@@ -75,17 +82,32 @@ export default function OndaProHandpieces() {
             <OndaEyebrow tone="dark">The platform</OndaEyebrow>
           </div>
           <OndaHeading tone="dark" className="text-center">
-            Three specialized handpieces.{" "}
-            <GoldItalic>One personalized approach.</GoldItalic>
+            Three handpieces. Three depths.{" "}
+            <GoldItalic>Personalized results.</GoldItalic>
           </OndaHeading>
           <p className="mx-auto mt-6 max-w-2xl text-base font-light leading-relaxed text-revival-cream/80 sm:text-lg">
-            Providers select handpieces and parameters based on individual
-            anatomy, clinical suitability, and applicable U.S. labeling. The
-            same device is not used the same way on every patient.
+            ONDA Pro utilizes advanced 2.45 GHz Coolwaves® microwave technology
+            to deliver targeted energy beneath the skin, with integrated contact
+            cooling.
           </p>
         </div>
 
-        <div className="mt-16 grid gap-6 md:grid-cols-3 lg:gap-7">
+        <figure className="mx-auto mt-12 max-w-5xl">
+          <div className="overflow-hidden rounded-[1.75rem] border border-revival-gold/30 bg-[#F7F1E6] p-2 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.55)] sm:p-3">
+            <Image
+              src="/images/onda-pro/onda-pro-handpieces.png"
+              alt="Revival-branded ONDA Pro Pocket, Shallow, and Deep handpieces with approximate focal depths of 3 mm, 7 mm, and 12 mm."
+              width={1536}
+              height={1024}
+              quality={100}
+              unoptimized
+              sizes="(min-width: 1024px) 1024px, 100vw"
+              className="h-auto w-full rounded-[1.35rem]"
+            />
+          </div>
+        </figure>
+
+        <div className="mt-12 grid gap-6 md:grid-cols-3 lg:gap-7">
           {HANDPIECES.map((piece, index) => (
             <motion.article
               key={piece.name}
@@ -103,22 +125,27 @@ export default function OndaProHandpieces() {
                 <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-revival-gold text-revival-dark">
                   <Sparkles className="h-5 w-5" />
                 </span>
-                <span
-                  aria-hidden
-                  className="font-heading text-3xl italic leading-none text-revival-gold/50 sm:text-4xl"
-                >
-                  {String(index + 1).padStart(2, "0")}
+                <span className="rounded-full border border-revival-gold/40 bg-revival-gold/10 px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-revival-gold">
+                  {piece.depth}
                 </span>
               </div>
               <h3 className="mt-6 font-heading text-xl leading-tight text-white sm:text-2xl">
                 {piece.name}
               </h3>
+              <p className="mt-2 font-heading text-base italic text-revival-gold-light">
+                {piece.subtitle}
+              </p>
               <p className="mt-3 text-[0.95rem] font-light leading-relaxed text-revival-cream/75">
                 {piece.text}
               </p>
             </motion.article>
           ))}
         </div>
+
+        <p className="mx-auto mt-6 max-w-3xl text-center text-xs font-light text-revival-cream/55">
+          These are approximate focal depths rather than fixed penetration
+          limits.
+        </p>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           {FEATURES.map((feature) => (

@@ -17,18 +17,18 @@ const FRONT_HOTSPOTS: Record<
 > = {
   submental: { x: 50, y: 16.8, labelSide: "right" },
   arms: { x: 28.6, y: 30.4, labelSide: "left" },
-  abdomen: { x: 50, y: 43.8, labelSide: "right" },
-  flanks: { x: 63.4, y: 41.0, labelSide: "right" },
-  thighs: { x: 43.2, y: 58.6, labelSide: "left" },
+  abdomen: { x: 50, y: 36.4, labelSide: "right" },
+  flanks: { x: 64.8, y: 33.8, labelSide: "right" },
+  thighs: { x: 42.6, y: 56.5, labelSide: "left" },
 };
 
 const BACK_HOTSPOTS: Record<
   string,
   { x: number; y: number; labelSide: "left" | "right" }
 > = {
-  braline: { x: 50, y: 31.2, labelSide: "right" },
-  buttocks: { x: 50, y: 48.8, labelSide: "right" },
-  "posterior-thighs": { x: 43.4, y: 58.4, labelSide: "left" },
+  braline: { x: 50, y: 27.2, labelSide: "right" },
+  buttocks: { x: 55.2, y: 45.8, labelSide: "right" },
+  "posterior-thighs": { x: 43.2, y: 57.2, labelSide: "left" },
 };
 
 export default function OndaProTreatmentSelector() {
@@ -88,13 +88,12 @@ export default function OndaProTreatmentSelector() {
             <OndaEyebrow>Treatment areas</OndaEyebrow>
           </div>
           <OndaHeading className="text-center">
-            Explore the areas your provider may{" "}
-            <GoldItalic>evaluate</GoldItalic>
+            Explore the areas that can be treated with{" "}
+            <GoldItalic>ONDA Pro</GoldItalic>
           </OndaHeading>
           <p className="mx-auto mt-6 max-w-2xl text-base font-light leading-relaxed text-revival-charcoal/80 sm:text-lg">
-            Use the front and back views to review commonly discussed zones.
-            Inclusion on this diagram is not a promise that every area is
-            appropriate for every patient.
+            Switch between front and back views to explore commonly treated
+            areas.
           </p>
         </div>
 
@@ -261,13 +260,13 @@ export default function OndaProTreatmentSelector() {
               </p>
               <p className="mt-4 text-sm font-light leading-relaxed text-revival-charcoal/65">
                 Providers select handpieces and parameters based on individual
-                anatomy, clinical suitability, and applicable U.S. labeling.
+                anatomy, comfort, and clinical suitability.
               </p>
               <ul className="mt-6 space-y-3">
                 {[
                   "Contour and tissue quality in this zone",
                   "Skin quality and cellulite appearance",
-                  "Handpiece fit under U.S. labeling",
+                  "Handpiece fit for this area",
                 ].map((item) => (
                   <li
                     key={item}
@@ -298,6 +297,11 @@ export default function OndaProTreatmentSelector() {
             </div>
           </div>
         </div>
+
+        <p className="mx-auto mt-6 max-w-2xl text-center text-xs font-light leading-relaxed text-revival-charcoal/50">
+          Treatment suitability varies by patient and is confirmed during your
+          consultation.
+        </p>
       </div>
     </section>
   );

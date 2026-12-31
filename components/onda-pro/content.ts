@@ -2,17 +2,17 @@ export const ONDA_FAQS = [
   {
     question: "What is ONDA Pro?",
     answer:
-      "ONDA Pro is a DEKA platform that uses 2.45 GHz Coolwaves microwave energy. In the United States, ONDA Pro is intended for therapeutic tissue heating and for temporary improvement in the appearance of cellulite. Your provider selects handpieces and settings based on your anatomy, clinical suitability, and applicable U.S. labeling.",
+      "ONDA Pro is a DEKA platform that uses 2.45 GHz Coolwaves microwave energy. Your provider selects handpieces and settings based on your anatomy, comfort, and clinical suitability.",
   },
   {
     question: "What are the U.S. intended uses of ONDA Pro?",
     answer:
-      "U.S. labeling describes ONDA Pro for therapeutic tissue heating and temporary improvement in the appearance of cellulite. Localized fat reduction and skin laxity are not presented here as FDA-cleared indications. During a consultation with a $50 booking deposit, the medical team reviews whether ONDA Pro is appropriate for your goals.",
+      "In the United States, ONDA Pro is intended for therapeutic tissue heating and temporary improvement in the appearance of cellulite. During a consultation with a $50 booking deposit, the medical team reviews whether ONDA Pro is appropriate for your goals.",
   },
   {
     question: "Who is a candidate for ONDA Pro in Las Vegas?",
     answer:
-      "Candidacy is individual. Patients often ask about cellulite treatment in Las Vegas, non-surgical body contouring, or body contouring after weight loss. A provider reviews your health history, anatomy, and goals, then recommends a plan only when it is clinically suitable and consistent with applicable labeling.",
+      "Candidacy is individual. Patients often ask about cellulite treatment in Las Vegas, non-surgical body contouring, or body contouring after weight loss. A provider reviews your health history, anatomy, and goals, then recommends a plan only when it is clinically suitable.",
   },
   {
     question: "How is ONDA Pro pricing determined?",
@@ -42,7 +42,7 @@ export const ONDA_FAQS = [
   {
     question: "Can ONDA Pro be combined with other treatments?",
     answer:
-      "When clinically appropriate, the medical team may discuss complementary options such as Emsculpt NEO, Everesse RF, or medical weight loss. Combination plans are personalized. They are not a fixed menu, and they are reviewed during consultation.",
+      "When clinically appropriate, the medical team may discuss the Revival Signature Collection: Ultimate with Everesse, Sculpt with Emsculpt NEO, or Renew with fractional laser. Combination plans are personalized and reviewed during consultation.",
   },
   {
     question: "Where can I book ONDA Pro near Summerlin?",
@@ -57,7 +57,7 @@ export const ONDA_FAQS = [
   {
     question: "What should I expect at the consultation?",
     answer:
-      "During your consultation, which has a $50 booking deposit, the medical team reviews your goals, health history, and the areas you want to discuss. They explain U.S. intended uses, expected sensations, and whether ONDA Pro, another treatment, or a combination is appropriate. Investment and package options are reviewed at that visit.",
+      "During your consultation, which has a $50 booking deposit, the medical team reviews your goals, health history, and the areas you want to discuss. They explain expected sensations and whether ONDA Pro, another treatment, or a combination is appropriate. Investment and package options are reviewed at that visit.",
   },
 ] as const;
 
@@ -73,7 +73,7 @@ export const TREATMENT_AREAS = {
       id: "arms",
       label: "Arms",
       summary:
-        "Upper arms are evaluated for tissue thickness, skin quality, and comfort. Handpiece choice depends on the area and applicable labeling.",
+        "Upper arms are evaluated for tissue thickness, skin quality, and comfort. Handpiece choice depends on the area and how the tissue responds.",
     },
     {
       id: "abdomen",
@@ -85,7 +85,7 @@ export const TREATMENT_AREAS = {
       id: "flanks",
       label: "Waist / flanks",
       summary:
-        "The waist and flanks are reviewed for contour and cellulite appearance. Settings stay within clinical suitability and U.S. labeling.",
+        "The waist and flanks are reviewed for contour and cellulite appearance. Settings stay within clinical suitability and comfort.",
     },
     {
       id: "thighs",
@@ -105,7 +105,7 @@ export const TREATMENT_AREAS = {
       id: "buttocks",
       label: "Buttocks",
       summary:
-        "The buttocks are often discussed for cellulite appearance. Temporary improvement is the U.S. labeled cellulite use, and results vary.",
+        "The buttocks are often discussed for cellulite appearance. Temporary improvement is possible, and results vary.",
     },
     {
       id: "posterior-thighs",

@@ -15,6 +15,7 @@ import OndaProHandpieces from "@/components/onda-pro/OndaProHandpieces";
 import OndaProTreatmentSelector from "@/components/onda-pro/OndaProTreatmentSelector";
 import OndaProBeforeAfter from "@/components/onda-pro/OndaProBeforeAfter";
 import OndaProExperience from "@/components/onda-pro/OndaProExperience";
+import OndaProSignatureCollection from "@/components/onda-pro/OndaProSignatureCollection";
 import { ONDA_FAQS } from "@/components/onda-pro/content";
 
 const TITLE = "ONDA Pro";
@@ -58,6 +59,13 @@ export default function OndaProPage() {
       <OctoProVideoShowcase />
       <OndaProBeforeAfter />
       <OndaProExperience />
+      <OndaProSignatureCollection />
+
+      <p className="mx-auto max-w-3xl px-4 pb-4 text-center text-xs font-light leading-relaxed text-revival-charcoal/50 sm:px-6">
+        In the United States, ONDA Pro is intended for therapeutic tissue
+        heating and temporary improvement in the appearance of cellulite.
+        Individual results may vary.
+      </p>
 
       <div id="faqs">
         <FAQSection faqs={[...ONDA_FAQS]} />
